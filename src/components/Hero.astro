@@ -19,16 +19,6 @@ const links = [
 ---
 
 <section class="flex flex-col gap-[26px]">
-  <a
-    href={`/${lang}/#contact`}
-    class="self-start inline-flex items-center gap-2.5 h-9 px-3.5 rounded-full border border-accent/60 font-mono text-xs text-accent hover:bg-accent hover:text-dark transition-colors"
-  >
-    <span class="relative flex w-2 h-2" aria-hidden="true">
-      <span class="absolute inset-0 rounded-full bg-accent opacity-75 motion-safe:animate-ping"></span>
-      <span class="relative w-2 h-2 rounded-full bg-accent"></span>
-    </span>
-    {t("hero.available")}
-  </a>
   <h1 class="font-display font-bold text-[clamp(44px,7vw,84px)] leading-[1.02] tracking-[-0.035em]">
     <span class="block mb-[26px] font-sans font-normal text-base leading-normal tracking-normal text-muted">{t("hero.hello")}</span>
     {t("hero.headline")} <span class="text-accent">{t("hero.headlineAccent")}</span>

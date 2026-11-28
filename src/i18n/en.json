@@ -16,8 +16,7 @@
     "hello": "hey, i'm lucas zebre —",
     "headline": "a full-stack dev who builds things, ships them, and",
     "headlineAccent": "keeps going.",
-    "intro": "two years as a full-stack developer at holis, 1,000+ pull requests merged. typescript and react on the front, nestjs, hono and postgres on the back. i love learning: a new framework, a new tool, a new idea. when i'm not coding i'm skating.",
-    "available": "available from february 2027 for a new challenge"
+    "intro": "two years as a full-stack developer at holis, 1,000+ pull requests merged. typescript and react on the front, nestjs, hono and postgres on the back. i love learning: a new framework, a new tool, a new idea. when i'm not coding i'm skating. available from february 2027."
   },
   "stack": {
     "title": "what i work with",
