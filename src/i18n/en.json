@@ -108,5 +108,11 @@
     "sourceCode": "source code ↗",
     "frontend": "frontend code ↗",
     "backend": "backend code ↗"
+  },
+  "music": {
+    "open": "music",
+    "title": "now playing",
+    "close": "close the player",
+    "frame": "Spotify player"
   }
 }

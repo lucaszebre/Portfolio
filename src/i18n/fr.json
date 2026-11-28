@@ -108,5 +108,11 @@
     "sourceCode": "code source ↗",
     "frontend": "code frontend ↗",
     "backend": "code backend ↗"
+  },
+  "music": {
+    "open": "musique",
+    "title": "en écoute",
+    "close": "fermer le lecteur",
+    "frame": "Lecteur Spotify"
   }
 }
