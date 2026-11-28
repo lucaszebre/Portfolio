@@ -18,6 +18,8 @@ export const stack = [
   { key: "back", items: ["Node.js", "Bun", "Hono", "NestJS", "PHP", "Laravel"] },
   { key: "data", items: ["PostgreSQL", "Prisma", "Redis", "Supabase"] },
   { key: "infra", items: ["Cloudflare Workers", "Docker", "Vercel"] },
+  { key: "testing", items: ["Jest", "Vitest", "Playwright", "Storybook"] },
+  { key: "services", items: ["Stripe", "Resend", "PostHog", "Sentry", "Sanity", "Prismic"] },
 ] as const;
 
 export const aiTools = ["Claude Code", "Claude", "Claude Design", "ElevenLabs", "Claude API", "Vercel AI SDK"];

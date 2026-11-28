@@ -23,6 +23,8 @@
     "back": "back",
     "data": "données",
     "infra": "infra",
+    "testing": "tests",
+    "services": "services",
     "ai": "ia"
   },
   "videoCv": {
