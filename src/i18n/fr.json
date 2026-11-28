@@ -16,7 +16,8 @@
     "hello": "salut, moi c'est lucas zebre —",
     "headline": "un dev full-stack qui construit des choses, les met en ligne, et",
     "headlineAccent": "continue.",
-    "intro": "typescript côté front, hono et postgres côté back, cloudflare en bordure. j'adore apprendre : un nouveau framework, un nouvel outil, une nouvelle idée. quand je ne code pas, je fais du skate."
+    "intro": "deux ans comme développeur full-stack chez holis, plus de 1 000 pull requests mergées. typescript et react côté front, nestjs, hono et postgres côté back. j'adore apprendre : un nouveau framework, un nouvel outil, une nouvelle idée. quand je ne code pas, je fais du skate.",
+    "available": "disponible dès février 2027 pour un nouveau défi"
   },
   "stack": {
     "title": "avec quoi je travaille",
@@ -76,7 +77,7 @@
   "contact": {
     "title": "un projet ?",
     "titleAccent": "parlons-en.",
-    "subtitle": "un poste, une mission freelance ou juste une question. je réponds à tout.",
+    "subtitle": "disponible dès février 2027. un poste, une mission freelance ou juste une question : je réponds à tout.",
     "name": "nom",
     "email": "email",
     "message": "message",
@@ -129,11 +130,61 @@
       "dates": "sept. 2024 → aujourd'hui",
       "about": "holis est une plateforme d'analyse de cycle de vie et d'éco-conception : les entreprises l'utilisent pour mesurer, réduire et expliquer l'impact environnemental de leurs produits.",
       "points": [
-        "simplifié l'ux et l'ui qui présentent les résultats environnementaux et sociaux.",
-        "ajouté de nouveaux graphiques et fonctionnalités visuelles pour aider les équipes à bâtir leurs stratégies d'éco-conception.",
-        "géré les utilisateurs et les droits d'accès sur la plateforme."
+        "lancé le design system de holis en juillet 2026 et construit 32 de ses 38 composants : fondations sass, icônes, composants react sur radix ui, faits depuis les fichiers figma et documentés dans storybook. puis migré l'app studio dessus.",
+        "livré le partage protégé des analyses avec des accès par utilisateur et par groupe, un nouvel écran de rôles et permissions, et la création d'utilisateurs en lot.",
+        "construit des fonctionnalités de bout en bout, des endpoints nestjs et prisma jusqu'aux écrans react : secteurs unifiés sur toute la plateforme, classifications acv, gestion des thèmes.",
+        "construit et maintiens le site public holis.earth sur next.js et payload cms : 130 pull requests mergées.",
+        "travaille dans un monorepo nx avec vite, vitest et playwright, et relis les pull requests de l'équipe : plus de 120 à ce jour."
       ],
-      "photoAlt": "L'équipe Holis, avec Lucas entouré en jaune au milieu du premier rang"
-    }
+      "photoAlt": "L'équipe Holis, avec Lucas entouré en jaune au milieu du premier rang",
+      "stats": {
+        "prs": {
+          "value": "1 000+",
+          "label": "pull requests mergées"
+        },
+        "share": {
+          "value": "1 sur 5",
+          "label": "des pull requests mergées chez holis depuis mon arrivée"
+        },
+        "ds": {
+          "value": "32 / 38",
+          "label": "composants du design system construits par moi"
+        },
+        "mono": {
+          "value": "n°1",
+          "label": "contributeur du nouveau monorepo"
+        }
+      }
+    },
+    "stackLabel": "stack chez holis"
+  },
+  "glance": {
+    "title": "en bref",
+    "items": [
+      {
+        "label": "poste",
+        "value": "développeur full-stack, typescript · react · node"
+      },
+      {
+        "label": "expérience",
+        "value": "2+ ans en production chez holis, plus de 1 000 pull requests mergées"
+      },
+      {
+        "label": "disponible",
+        "value": "dès février 2027, pour un nouveau défi"
+      },
+      {
+        "label": "basé à",
+        "value": "paris, france"
+      },
+      {
+        "label": "langues",
+        "value": "français (natif), anglais (c1), créole (natif)"
+      },
+      {
+        "label": "formation",
+        "value": "bachelor systèmes, réseaux & cloud, esgi paris (2026–27) · titre développeur web, web@cadémie by epitech (2023–25)"
+      }
+    ]
   }
 }

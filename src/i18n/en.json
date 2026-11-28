@@ -16,7 +16,8 @@
     "hello": "hey, i'm lucas zebre —",
     "headline": "a full-stack dev who builds things, ships them, and",
     "headlineAccent": "keeps going.",
-    "intro": "typescript on the front, hono and postgres on the back, cloudflare at the edge. i love learning: a new framework, a new tool, a new idea. when i'm not coding i'm skating."
+    "intro": "two years as a full-stack developer at holis, 1,000+ pull requests merged. typescript and react on the front, nestjs, hono and postgres on the back. i love learning: a new framework, a new tool, a new idea. when i'm not coding i'm skating.",
+    "available": "available from february 2027 for a new challenge"
   },
   "stack": {
     "title": "what i work with",
@@ -76,7 +77,7 @@
   "contact": {
     "title": "got a project?",
     "titleAccent": "let's talk.",
-    "subtitle": "a job, a freelance gig or just a question. i answer everything.",
+    "subtitle": "available from february 2027. a job, a freelance gig or just a question: i answer everything.",
     "name": "name",
     "email": "email",
     "message": "message",
@@ -129,11 +130,61 @@
       "dates": "sep 2024 → now",
       "about": "holis is a life cycle assessment and eco-design platform: companies use it to measure, reduce and explain the environmental impact of their products.",
       "points": [
-        "streamlined the ux and ui that present environmental and social results.",
-        "added new charts and visual features that help teams build eco-design strategies.",
-        "managed users and access rights across the platform."
+        "started holis's design system in july 2026 and built 32 of its 38 components: sass foundations, icons, react components on radix ui, made from the figma files and documented in storybook. then moved the studio app onto it.",
+        "shipped protected sharing of analyses with per-user and per-group access, a redesigned roles and permissions screen, and batch user creation.",
+        "built features end to end, from nestjs and prisma endpoints to the react screens: industries standardised across the platform, lca classifications, theme management.",
+        "built and maintain the public site holis.earth on next.js and payload cms: 130 merged pull requests.",
+        "work across an nx monorepo with vite, vitest and playwright, and review my teammates' pull requests: 120+ so far."
       ],
-      "photoAlt": "The Holis team, with Lucas circled in yellow in the middle of the front row"
-    }
+      "photoAlt": "The Holis team, with Lucas circled in yellow in the middle of the front row",
+      "stats": {
+        "prs": {
+          "value": "1,000+",
+          "label": "merged pull requests"
+        },
+        "share": {
+          "value": "1 in 5",
+          "label": "of all pull requests merged at holis since i joined"
+        },
+        "ds": {
+          "value": "32 / 38",
+          "label": "design-system components built by me"
+        },
+        "mono": {
+          "value": "#1",
+          "label": "contributor to the new monorepo"
+        }
+      }
+    },
+    "stackLabel": "stack at holis"
+  },
+  "glance": {
+    "title": "at a glance",
+    "items": [
+      {
+        "label": "role",
+        "value": "full-stack developer, typescript · react · node"
+      },
+      {
+        "label": "experience",
+        "value": "2+ years in production at holis, 1,000+ merged pull requests"
+      },
+      {
+        "label": "available",
+        "value": "from february 2027, for a new challenge"
+      },
+      {
+        "label": "based in",
+        "value": "paris, france"
+      },
+      {
+        "label": "languages",
+        "value": "french (native), english (c1), creole (native)"
+      },
+      {
+        "label": "education",
+        "value": "bachelor in systems, networks & cloud, esgi paris (2026–27) · web developer diploma, web@cadémie by epitech (2023–25)"
+      }
+    ]
   }
 }

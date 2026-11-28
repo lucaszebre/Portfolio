@@ -36,6 +36,9 @@ export const mostUsed = new Set([
 
 export const aiTools = ["Claude Code", "Claude", "Claude Design", "ElevenLabs", "Claude API", "Vercel AI SDK"];
 
+// Shown in the hero and the contact section.
+export const availableFrom = "2027-02";
+
 // Flip to true to bring the writing section and the blog link back.
 export const showBlog = false;
 
@@ -56,5 +59,14 @@ export const experience = [
     start: "2024-09",
     current: true,
     image: "/assets/holis-team.webp",
+    // Counted on GitHub (Holis-Dev org), November 2026.
+    // Counted on GitHub (Holis-Dev org) and in the monorepo's git history, November 2026:
+    // 1,022 of 4,685 merged PRs since Oct 2024; #1 committer on holis-mono-repo;
+    // 32 of the 38 design-system components created by Lucas.
+    stats: ["prs", "share", "ds", "mono"],
+    stack: [
+      "React", "TypeScript", "Redux Toolkit", "Radix UI", "Storybook", "Sass", "ECharts",
+      "NestJS", "Prisma", "PostgreSQL", "Next.js", "Payload CMS", "Nx", "Vitest", "Playwright",
+    ],
   },
 ];
