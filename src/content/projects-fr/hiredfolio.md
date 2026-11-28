@@ -5,7 +5,7 @@ summary: "un suivi de candidatures qui adapte ton cv à chaque offre et suit cha
 era: "after-ai"
 url: "https://hiredfolio.com"
 tags: []
-image: "/assets/hiredfolio.png"
+image: "/assets/hiredfolio.webp"
 order: 1
 ---
 
