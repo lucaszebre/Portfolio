@@ -9,6 +9,7 @@ import Passions from "@/components/Passions.astro";
 import BlogSection from "@/components/BlogSection.astro";
 import ContactForm from "@/components/ContactForm.astro";
 import { getCollection } from "astro:content";
+import { showBlog } from "@/data/site";
 import { useTranslations, getCollectionName } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
 
@@ -30,6 +31,6 @@ const posts = await getCollection(getCollectionName("blog", lang) as "blog" | "b
   <Work projects={projects} lang={lang} preAiLimit={3} archiveHref="#all" />
   <Archive projects={projects} lang={lang} />
   <Passions lang={lang} />
-  <BlogSection posts={posts} lang={lang} />
+  {showBlog && <BlogSection posts={posts} lang={lang} />}
   <ContactForm lang={lang} />
 </BaseLayout>

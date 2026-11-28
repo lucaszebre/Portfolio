@@ -15,17 +15,14 @@
     "hello": "salut, moi c'est lucas zebre —",
     "headline": "un dev full-stack qui construit des choses, les met en ligne, et",
     "headlineAccent": "continue.",
-    "intro": "typescript côté front, hono et postgres côté back, cloudflare en bordure. quand je ne code pas, je fais du skate."
+    "intro": "typescript côté front, hono et postgres côté back, cloudflare en bordure. j'adore apprendre : un nouveau framework, un nouvel outil, une nouvelle idée. quand je ne code pas, je fais du skate."
   },
   "stack": {
     "title": "avec quoi je travaille",
     "front": "front",
-    "mobile": "mobile",
     "back": "back",
     "data": "données",
     "infra": "infra",
-    "testing": "tests",
-    "services": "services",
     "ai": "ia"
   },
   "videoCv": {
@@ -56,8 +53,8 @@
   },
   "about": {
     "title": "loin du clavier",
-    "exploringTitle": "toujours en exploration.",
-    "exploringText": "un nouveau framework, une nouvelle ville, une compétence au hasard. curieux par défaut.",
+    "exploringTitle": "toujours en train d'apprendre.",
+    "exploringText": "un nouveau framework, une nouvelle ville, une compétence au hasard. j'adore apprendre, c'est ce qui me fait avancer.",
     "exploringAlt": "Lucas dehors dans un parc, souriant",
     "skatingTitle": "le skate.",
     "skatingText": "il m'a appris à tomber, me relever et retenter le trick. comme le debug.",
