@@ -15,7 +15,7 @@ const t = useTranslations(lang);
   <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))]">
     <figure class="flex flex-col gap-2.5">
       <img
-        src="/assets/exploring.jpg"
+        src="/assets/exploring.webp"
         alt={t("about.exploringAlt")}
         loading="lazy"
         class="w-full aspect-[16/10] object-cover rounded-2xl"
@@ -27,11 +27,11 @@ const t = useTranslations(lang);
     </figure>
     <figure class="flex flex-col gap-2.5">
       <video
-        autoplay
+        data-lazy-video
         muted
         loop
         playsinline
-        preload="metadata"
+        preload="none"
         aria-label={t("about.skatingAlt")}
         class="w-full aspect-[16/10] object-cover rounded-2xl bg-surface"
       >
@@ -44,3 +44,30 @@ const t = useTranslations(lang);
     </figure>
   </div>
 </section>
+
+<script>
+  // The skate clip is 5.6 MB, so it only loads and plays once it scrolls near the viewport.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) {
+          if (reduceMotion) {
+            video.preload = "metadata";
+            video.controls = true;
+            observer.unobserve(video);
+          } else {
+            video.play().catch(() => {});
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      }
+    },
+    { rootMargin: "200px" }
+  );
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLVideoElement>("video[data-lazy-video]").forEach((video) => observer.observe(video));
+  });
+</script>

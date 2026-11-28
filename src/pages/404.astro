@@ -1,0 +1,46 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Zebra from "@/components/Zebra.astro";
+---
+
+<BaseLayout title="404 — Lucas Zebre" description="This page doesn't exist." lang="en">
+  <section class="flex flex-col items-start gap-6 py-8">
+    <Zebra id="zebra-404" class="w-[220px] h-[160px] -scale-x-100 lost-zebra" title="A zebra walking away" />
+    <p class="font-mono text-sm text-accent">404</p>
+    <h1 class="font-display text-[44px] sm:text-[64px] font-bold leading-[1.02] tracking-[-0.035em]">
+      this zebra wandered off.
+    </h1>
+    <p class="max-w-[520px] text-lg text-soft">
+      the page you're looking for doesn't exist, or it moved.
+      <span class="block text-muted mt-1" lang="fr">cette page n'existe pas, ou elle a bougé.</span>
+    </p>
+    <div class="flex flex-wrap gap-3 font-mono text-[13px]">
+      <a href="/en/" class="inline-flex items-center h-11 px-5 rounded-full bg-accent text-dark font-bold hover:bg-accent-hover transition-colors">
+        back home →
+      </a>
+      <a href="/fr/" lang="fr" class="inline-flex items-center h-11 px-5 rounded-full border border-line hover:border-accent hover:text-accent transition-colors">
+        accueil en français →
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost-zebra {
+    animation: wander 3.2s ease-in-out infinite;
+  }
+  @keyframes wander {
+    0%,
+    100% {
+      transform: scaleX(-1) translateX(0) rotate(0deg);
+    }
+    50% {
+      transform: scaleX(-1) translateX(-14px) rotate(-1.5deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lost-zebra {
+      animation: none;
+    }
+  }
+</style>

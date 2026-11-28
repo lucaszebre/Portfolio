@@ -30,6 +30,7 @@ const t = useTranslations(lang);
         name="name"
         required
         autocomplete="name"
+        maxlength="100"
         class="h-12 px-3.5 rounded-[10px] border border-line bg-dark text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent transition-colors"
         placeholder={t("contact.namePlaceholder")}
       />
@@ -42,6 +43,7 @@ const t = useTranslations(lang);
         name="email"
         required
         autocomplete="email"
+        maxlength="200"
         class="h-12 px-3.5 rounded-[10px] border border-line bg-dark text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent transition-colors"
         placeholder={t("contact.emailPlaceholder")}
       />
@@ -52,6 +54,7 @@ const t = useTranslations(lang);
         id="message"
         name="message"
         required
+        maxlength="5000"
         rows="4"
         class="px-3.5 py-3 rounded-[10px] border border-line bg-dark text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent transition-colors resize-y"
         placeholder={t("contact.messagePlaceholder")}
@@ -60,7 +63,7 @@ const t = useTranslations(lang);
     <div class="col-span-full flex flex-wrap items-center gap-4">
       <button
         type="submit"
-        class="h-12 px-6 rounded-full bg-accent text-dark font-mono text-sm font-bold hover:bg-accent-hover transition-colors"
+        class="h-12 px-6 rounded-full bg-accent text-dark font-mono text-sm font-bold hover:bg-accent-hover disabled:opacity-60 transition-colors"
       >
         {t("contact.send")}
       </button>
@@ -70,49 +73,50 @@ const t = useTranslations(lang);
 </section>
 
 <script>
-  const form = document.getElementById("contact-form") as HTMLFormElement;
-  const status = document.getElementById("form-status") as HTMLParagraphElement;
+  // Bound on every page load because client-side navigation swaps the page body.
+  document.addEventListener("astro:page-load", () => {
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    const status = document.getElementById("form-status") as HTMLParagraphElement | null;
+    if (!form || !status) return;
 
-  const msgSending = form?.dataset.tSending ?? "Sending...";
-  const msgSuccess = form?.dataset.tSuccess ?? "Message sent!";
-  const msgError = form?.dataset.tError ?? "Something went wrong.";
+    const msgSending = form.dataset.tSending ?? "Sending...";
+    const msgSuccess = form.dataset.tSuccess ?? "Message sent!";
+    const msgError = form.dataset.tError ?? "Something went wrong.";
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const data = {
-      name: (form.querySelector('[name="name"]') as HTMLInputElement).value,
-      email: (form.querySelector('[name="email"]') as HTMLInputElement).value,
-      message: (form.querySelector('[name="message"]') as HTMLTextAreaElement).value,
+    const show = (text: string, tone: "text-muted" | "text-accent" | "text-red-400") => {
+      status.textContent = text;
+      status.classList.remove("hidden", "text-muted", "text-accent", "text-red-400");
+      status.classList.add(tone);
     };
 
-    status.textContent = msgSending;
-    status.classList.remove("hidden", "text-red-400", "text-accent");
-    status.classList.add("text-muted");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const data = {
+        name: (form.querySelector('[name="name"]') as HTMLInputElement).value,
+        email: (form.querySelector('[name="email"]') as HTMLInputElement).value,
+        message: (form.querySelector('[name="message"]') as HTMLTextAreaElement).value,
+      };
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (res.ok) {
-        status.textContent = msgSuccess;
-        status.classList.remove("text-muted");
-        status.classList.add("text-accent");
-        form.reset();
-      } else {
-        status.textContent = msgError;
-        status.classList.remove("text-muted");
-        status.classList.add("text-red-400");
+      show(msgSending, "text-muted");
+      if (button) button.disabled = true;
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (res.ok) {
+          show(msgSuccess, "text-accent");
+          form.reset();
+        } else {
+          show(msgError, "text-red-400");
+        }
+      } catch {
+        show(msgError, "text-red-400");
+      } finally {
+        if (button) button.disabled = false;
       }
-    } catch {
-      status.textContent = msgError;
-      status.classList.remove("text-muted");
-      status.classList.add("text-red-400");
-    }
-
-    status.classList.remove("hidden");
+    });
   });
 </script>

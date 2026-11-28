@@ -3,7 +3,7 @@ title: "Link Dev"
 description: "Une application de link tree pour développeurs construite avec React.js, Supabase et Material UI."
 summary: "un link tree pour développeurs."
 tags: ["React.js", "Supabase", "PostgreSQL", "Material UI"]
-image: "/assets/LinkDev.jpg"
+image: "/assets/LinkDev.webp"
 demoUrl: "https://linkdev2.vercel.app/"
 codeUrl: "https://github.com/lucaszebre/linkdev2"
 featured: false
@@ -11,7 +11,7 @@ date: 2025-04-20
 order: 6
 ---
 
-![Capture d'écran](/assets/LinkDev.jpg)
+![Capture d'écran](/assets/LinkDev.webp)
 
 Linkedev est une application web de link tree pour développeurs permettant de créer une page d'accueil personnalisée avec des liens vers vos profils en ligne, projets et réseaux sociaux.
 

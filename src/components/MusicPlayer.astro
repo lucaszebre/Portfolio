@@ -9,10 +9,18 @@ interface Props {
 
 const { lang = "en" } = Astro.props;
 const t = useTranslations(lang);
+// The player persists across client-side navigation, so it carries both
+// languages and relabels itself when the page language changes.
+const labels = Object.fromEntries(
+  (["en", "fr"] as Lang[]).map((l) => {
+    const tl = useTranslations(l);
+    return [l, { open: tl("music.open"), title: tl("music.title"), close: tl("music.close"), frame: tl("music.frame") }];
+  })
+);
 const src = `https://open.spotify.com/embed/track/${music.spotifyTrackId}?utm_source=generator&theme=0`;
 ---
 
-<div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 flex flex-col items-end gap-3">
+<div id="music-player" transition:persist="music-player" data-labels={JSON.stringify(labels)} class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 flex flex-col items-end gap-3">
   <div
     id="music-panel"
     hidden
@@ -20,7 +28,7 @@ const src = `https://open.spotify.com/embed/track/${music.spotifyTrackId}?utm_so
   >
     <div class="flex items-center justify-between gap-3 px-1 pb-2.5">
       <span class="font-mono text-xs text-muted">
-        {t("music.title")} · <span class="text-ink">{music.title.toLowerCase()}</span> — {music.artist.toLowerCase()}
+        <span data-music-label="title">{t("music.title")}</span> · <span class="text-ink">{music.title.toLowerCase()}</span> — {music.artist.toLowerCase()}
       </span>
       <button
         id="music-close"
@@ -56,7 +64,7 @@ const src = `https://open.spotify.com/embed/track/${music.spotifyTrackId}?utm_so
       <span class="w-[3px] h-full rounded-sm bg-accent"></span>
       <span class="w-[3px] h-[65%] rounded-sm bg-accent"></span>
     </span>
-    <span class="group-hover:text-accent transition-colors">♪ {t("music.open")}</span>
+    <span class="group-hover:text-accent transition-colors">♪ <span data-music-label="open">{t("music.open")}</span></span>
   </button>
 </div>
 
@@ -79,6 +87,17 @@ const src = `https://open.spotify.com/embed/track/${music.spotifyTrackId}?utm_so
 
   toggle?.addEventListener("click", () => setOpen(panel?.hidden ?? true));
   close?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("astro:page-load", () => {
+    const root = document.getElementById("music-player");
+    const all = JSON.parse(root?.dataset.labels ?? "{}");
+    const l = all[document.documentElement.lang] ?? all.en;
+    if (!l) return;
+    root?.querySelectorAll<HTMLElement>("[data-music-label]").forEach((el) => {
+      el.textContent = l[el.dataset.musicLabel as string];
+    });
+    close?.setAttribute("aria-label", l.close);
+    frame?.setAttribute("title", l.frame);
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && panel && !panel.hidden) setOpen(false);
   });

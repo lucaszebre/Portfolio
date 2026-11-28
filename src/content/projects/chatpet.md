@@ -3,7 +3,7 @@ title: "Chat Pet"
 description: "An AI-powered pet companion app using Gemini API, built with Vite.js, Hono, and Better Auth."
 summary: "an ai pet you can talk to, on gemini."
 tags: ["Vite.js", "Hono", "Gemini API", "Cloudflare", "Better Auth"]
-image: "/assets/chatpet.png"
+image: "/assets/chatpet.webp"
 demoUrl: "https://chatpet.yakirisk.workers.dev/"
 codeUrl: "https://github.com/lucaszebre/ChatPet"
 featured: false
@@ -11,7 +11,7 @@ date: 2026-02-20
 order: 2
 ---
 
-![App Screenshot](/assets/chatpet.png)
+![App Screenshot](/assets/chatpet.webp)
 
 Chat Pet is an AI-powered pet companion application developed during the WebAcademie program. Users can create virtual pets and engage in conversations with them using advanced AI technology.
 
