@@ -1,0 +1,70 @@
+---
+import { experience } from "@/data/site";
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/utils";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+
+// Bullet points are stored as a list in the i18n files: read them until a key is missing.
+const points = (key: string) => {
+  const out: string[] = [];
+  for (let i = 0; t(`experience.${key}.points.${i}`) !== `experience.${key}.points.${i}`; i++) {
+    out.push(t(`experience.${key}.points.${i}`));
+  }
+  return out;
+};
+const host = (url: string) => new URL(url).host.replace(/^www\./, "");
+---
+
+<section id="experience" aria-labelledby="experience-title" class="flex flex-col gap-7 scroll-mt-8">
+  <h2 id="experience-title" class="font-display text-3xl sm:text-[36px] font-bold tracking-[-0.02em]">{t("experience.title")}</h2>
+  <ol class="flex flex-col gap-5">
+    {
+      experience.map((job) => (
+        <li class="flex flex-wrap gap-7 p-5 rounded-[20px] bg-surface border border-surface-light">
+          {job.image && (
+            <img
+              src={job.image}
+              alt={t(`experience.${job.key}.photoAlt`)}
+              loading="lazy"
+              class="flex-[1_1_320px] min-w-0 w-full max-w-[420px] self-center aspect-[3/2] object-cover rounded-xl"
+            />
+          )}
+          <div class="flex-[1_1_300px] min-w-0 flex flex-col gap-3.5">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs">
+              {job.current && (
+                <span class="px-2.5 py-1 rounded-full bg-accent text-dark font-bold">{t("experience.now")}</span>
+              )}
+              <time datetime={job.start} class="text-muted">{t(`experience.${job.key}.dates`)}</time>
+            </div>
+            <h3 class="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.02em]">
+              {t(`experience.${job.key}.role`)} <span class="text-muted">@</span> {job.company.toLowerCase()}
+            </h3>
+            <p class="text-soft">{t(`experience.${job.key}.about`)}</p>
+            <ul class="flex flex-col gap-2 text-[15px] text-soft">
+              {points(job.key).map((point) => (
+                <li class="flex gap-3">
+                  <span class="text-accent" aria-hidden="true">→</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={job.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="self-start font-mono text-[13px] hover:text-accent transition-colors"
+            >
+              {host(job.url)} ↗
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

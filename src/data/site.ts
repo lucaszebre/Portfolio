@@ -46,3 +46,15 @@ export const music = {
   artist: "Mitski",
   spotifyTrackId: "3vkCueOmm7xQDoJ17W1Pm3",
 };
+
+// Work experience, newest first. Text lives in src/i18n under experience.<key>.
+export const experience = [
+  {
+    key: "holis",
+    company: "Holis",
+    url: "https://www.holis.earth",
+    start: "2024-09",
+    current: true,
+    image: "/assets/holis-team.webp",
+  },
+];
