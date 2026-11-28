@@ -12,18 +12,14 @@ export function getCvLink(lang: Lang): string {
   return lang === "fr" ? "/assets/cv_french.pdf" : "/assets/CV_ENGLISH.pdf";
 }
 
-export const skills = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Astro",
-  "Node.js",
-  "Hono",
-  "Tailwind CSS",
-  "PostgreSQL",
-  "Prisma",
-  "Cloudflare Workers",
-  "Git",
-  "PHP",
-  "Laravel",
-];
+export const stack = [
+  {
+    key: "front",
+    items: ["TypeScript", "React", "Next.js", "Astro", "Vite", "Tailwind CSS", "React Query", "Material UI", "jQuery"],
+  },
+  { key: "back", items: ["Node.js", "Hono", "PHP", "Laravel", "Better Auth"] },
+  { key: "data", items: ["PostgreSQL", "MySQL", "Prisma", "Supabase", "Firebase"] },
+  { key: "infra", items: ["Cloudflare Workers", "Git"] },
+] as const;
+
+export const aiTools = ["Claude Code", "Claude", "Claude Design", "ElevenLabs", "Gemini API"];

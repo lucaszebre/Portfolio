@@ -1,5 +1,5 @@
 ---
-import { skills } from "@/data/site";
+import { stack, aiTools } from "@/data/site";
 import { useTranslations } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
 
@@ -9,15 +9,39 @@ interface Props {
 
 const { lang = "en" } = Astro.props;
 const t = useTranslations(lang);
+
+const row = "grid gap-x-6 gap-y-2.5 sm:grid-cols-[72px_minmax(0,1fr)] sm:items-start";
+const label = "font-mono text-xs sm:pt-2.5";
 ---
 
-<section aria-labelledby="stack-title" class="flex flex-col gap-3.5">
+<section aria-labelledby="stack-title" class="flex flex-col gap-5">
   <h2 id="stack-title" class="text-sm font-medium text-muted">{t("stack.title")}</h2>
-  <ul class="flex flex-wrap gap-2.5 font-mono text-[13px]">
+  <dl class="flex flex-col gap-4">
     {
-      skills.map((skill) => (
-        <li class="px-3.5 py-2 border border-line rounded-full">{skill.toLowerCase()}</li>
+      stack.map((group) => (
+        <div class={row}>
+          <dt class:list={[label, "text-muted"]}>{t(`stack.${group.key}`)}</dt>
+          <dd>
+            <ul class="flex flex-wrap gap-2.5 font-mono text-[13px]">
+              {group.items.map((item) => (
+                <li class="px-3.5 py-2 border border-line rounded-full">{item.toLowerCase()}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
       ))
     }
-  </ul>
+    <div class={row}>
+      <dt class:list={[label, "text-accent"]}>{t("stack.ai")}</dt>
+      <dd>
+        <ul class="flex flex-wrap gap-2.5 font-mono text-[13px]">
+          {
+            aiTools.map((tool) => (
+              <li class="px-3.5 py-2 border border-accent/60 text-accent rounded-full">{tool.toLowerCase()}</li>
+            ))
+          }
+        </ul>
+      </dd>
+    </div>
+  </dl>
 </section>
