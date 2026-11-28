@@ -52,7 +52,7 @@ const stack = (p: Project) => p.data.tags.join(" · ").toLowerCase();
         <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))]">
           {afterAi.map((p) => (
             <a
-              href={p.data.url ?? `/${lang}/projects/${p.id}`}
+              href={p.data.url ?? `/${lang}/projects/${p.id}/`}
               target={p.data.url ? "_blank" : undefined}
               rel={p.data.url ? "noopener noreferrer" : undefined}
               class="group flex flex-col gap-3.5 p-4 rounded-[20px] bg-surface border border-surface-light hover:border-line transition-colors"
@@ -60,7 +60,7 @@ const stack = (p: Project) => p.data.tags.join(" · ").toLowerCase();
               {p.data.image ? (
                 <img
                   src={p.data.image}
-                  alt=""
+                  alt={`${p.data.title} ${t("work.screenshot")}`}
                   loading="lazy"
                   class="w-full aspect-[16/10] object-cover object-top rounded-xl border border-surface-light"
                 />
@@ -92,13 +92,13 @@ const stack = (p: Project) => p.data.tags.join(" · ").toLowerCase();
   {
     featured && (
       <a
-        href={`/${lang}/projects/${featured.id}`}
+        href={`/${lang}/projects/${featured.id}/`}
         class="group flex flex-wrap items-center gap-7 p-5 rounded-[20px] bg-surface border border-surface-light hover:border-line transition-colors"
       >
         {featured.data.image && (
           <img
             src={featured.data.image}
-            alt=""
+            alt={`${featured.data.title} ${t("work.screenshot")}`}
             class="flex-[1_1_360px] min-w-0 w-full max-w-[540px] aspect-[16/10] object-cover object-top rounded-xl"
           />
         )}

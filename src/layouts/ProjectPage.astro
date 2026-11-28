@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import { useTranslations } from "@/i18n/utils";
+import { authorRef, SITE_URL } from "@/data/seo";
 import type { Lang } from "@/i18n/utils";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
   description: string;
   tags: string[];
   url?: string;
+  image?: string;
   demoUrl?: string;
   codeUrl?: string;
   frontendCodeUrl?: string;
@@ -20,6 +22,7 @@ const {
   description,
   tags,
   url,
+  image,
   demoUrl,
   codeUrl,
   frontendCodeUrl,
@@ -27,12 +30,26 @@ const {
   lang = "en",
 } = Astro.props;
 const t = useTranslations(lang);
+
+// Live products are SoftwareApplications; the rest are portfolio pieces.
+const jsonLd = {
+  "@type": url ? "SoftwareApplication" : "CreativeWork",
+  name: title,
+  description,
+  url: url ?? new URL(Astro.url.pathname, SITE_URL).href,
+  ...(image && { image: new URL(image, SITE_URL).href }),
+  ...(url && { applicationCategory: "WebApplication", operatingSystem: "Web" }),
+  ...(tags.length > 0 && { keywords: tags.join(", ") }),
+  author: authorRef,
+  creator: authorRef,
+  inLanguage: lang,
+};
 ---
 
-<BaseLayout title={`${title} — Lucas Zebre`} description={description} lang={lang}>
+<BaseLayout title={`${title} — Lucas Zebre`} description={description} lang={lang} image={image} imageAlt={`${title} ${t("work.screenshot")}`} jsonLd={jsonLd}>
   <article class="flex flex-col gap-12">
     <header class="flex flex-col gap-5">
-      <a href={`/${lang}/projects`} class="font-mono text-[13px] text-muted hover:text-accent transition-colors self-start">
+      <a href={`/${lang}/projects/`} class="font-mono text-[13px] text-muted hover:text-accent transition-colors self-start">
         {t("projectPage.back")}
       </a>
       <h1 class="font-display text-[40px] sm:text-[56px] font-bold leading-[1.05] tracking-[-0.03em]">{title}</h1>

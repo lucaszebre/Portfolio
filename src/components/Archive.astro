@@ -41,7 +41,7 @@ const cell = "py-[9px] pr-4 border-b border-row";
               <tr>
                 <td class:list={[cell, last, "text-muted whitespace-nowrap"]}>{p.data.date?.toISOString().slice(0, 7)}</td>
                 <td class:list={[cell, last, "font-medium"]}>
-                  <a href={`/${lang}/projects/${p.id}`} class="hover:text-accent transition-colors">
+                  <a href={`/${lang}/projects/${p.id}/`} class="hover:text-accent transition-colors">
                     {p.data.title.toLowerCase()}
                   </a>
                   {p.data.featured && <span class="text-accent"> ★</span>}
@@ -60,7 +60,7 @@ const cell = "py-[9px] pr-4 border-b border-row";
                       </a>
                     )}
                     {!p.data.demoUrl && !code && (
-                      <a href={`/${lang}/projects/${p.id}`} class="hover:text-accent transition-colors">
+                      <a href={`/${lang}/projects/${p.id}/`} class="hover:text-accent transition-colors">
                         {t("archive.read")}
                       </a>
                     )}

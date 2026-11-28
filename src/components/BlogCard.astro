@@ -21,7 +21,7 @@ const date = pubDate.toISOString().slice(0, 10);
 {
   latest ? (
     <a
-      href={`/${lang}/blog/${slug}`}
+      href={`/${lang}/blog/${slug}/`}
       class="group flex flex-col gap-4 p-6 sm:p-8 rounded-[20px] bg-surface border border-surface-light hover:border-line transition-colors"
     >
       <span class="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -39,7 +39,7 @@ const date = pubDate.toISOString().slice(0, 10);
     </a>
   ) : (
     <a
-      href={`/${lang}/blog/${slug}`}
+      href={`/${lang}/blog/${slug}/`}
       class="group flex flex-col gap-2.5 p-6 rounded-2xl border border-surface-light hover:border-line transition-colors"
     >
       <time datetime={pubDate.toISOString()} class="font-mono text-xs text-muted">{date}</time>

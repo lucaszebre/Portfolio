@@ -1,4 +1,5 @@
 ---
+import { useTranslations } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
 
 interface Props {
@@ -12,18 +13,19 @@ interface Props {
 }
 
 const { title, summary, tags, image, slug, date, lang = "en" } = Astro.props;
+const t = useTranslations(lang);
 const meta = [date ? String(date.getFullYear()) : null, ...tags.slice(0, 3)]
   .filter(Boolean)
   .join(" · ")
   .toLowerCase();
 ---
 
-<a href={`/${lang}/projects/${slug}`} class="group flex flex-col gap-2.5">
+<a href={`/${lang}/projects/${slug}/`} class="group flex flex-col gap-2.5">
   {
     image && (
       <img
         src={image}
-        alt=""
+        alt={`${title} ${t("work.screenshot")}`}
         loading="lazy"
         class="w-full aspect-[4/3] object-cover object-top rounded-xl border border-surface-light bg-surface"
       />

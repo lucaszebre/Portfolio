@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import { useTranslations, getLocaleString } from "@/i18n/utils";
+import { authorRef, SITE_URL } from "@/data/seo";
 import type { Lang } from "@/i18n/utils";
 
 interface Props {
@@ -15,12 +16,25 @@ interface Props {
 const { title, description, pubDate, updatedDate, tags = [], lang = "en" } = Astro.props;
 const t = useTranslations(lang);
 const localeStr = getLocaleString(lang);
+
+const jsonLd = {
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  url: new URL(Astro.url.pathname, SITE_URL).href,
+  image: new URL(`/og-${lang}.png`, SITE_URL).href,
+  author: authorRef,
+  inLanguage: lang,
+  ...(tags.length > 0 && { keywords: tags.join(", ") }),
+};
 ---
 
-<BaseLayout title={`${title} — Lucas Zebre`} description={description} lang={lang}>
+<BaseLayout title={`${title} — Lucas Zebre`} description={description} lang={lang} type="article" jsonLd={jsonLd}>
   <article class="flex flex-col gap-12">
     <header class="flex flex-col gap-5">
-      <a href={`/${lang}/blog`} class="font-mono text-[13px] text-muted hover:text-accent transition-colors self-start">
+      <a href={`/${lang}/blog/`} class="font-mono text-[13px] text-muted hover:text-accent transition-colors self-start">
         {t("blogPost.back")}
       </a>
       <h1 class="font-display text-[40px] sm:text-[56px] font-bold leading-[1.05] tracking-[-0.03em]">{title}</h1>

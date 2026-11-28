@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Lucas Zebre — Développeur Full-Stack",
+    "title": "Lucas Zebre — Développeur Full-Stack · TypeScript, React, Node.js",
     "description": "Lucas Zebre, développeur full-stack. Typescript, Hono, Postgres et Cloudflare. Projets, articles et contact."
   },
   "nav": {
@@ -42,7 +42,8 @@
     "preAi": "pré-ia",
     "preAiText": "2024 → 2026 · des projets d'avant que je code avec l'ia.",
     "featured": "★ à la une",
-    "visit": "visiter"
+    "visit": "visiter",
+    "screenshot": "capture d'écran"
   },
   "archive": {
     "title": "archives pré-ia",
@@ -91,12 +92,14 @@
   },
   "projectsPage": {
     "title": "ce que j'ai construit",
-    "description": "les produits que je construis aujourd'hui, et les projets qui m'y ont mené."
+    "description": "les produits que je construis aujourd'hui, et les projets qui m'y ont mené.",
+    "seoTitle": "Projets — Lucas Zebre, développeur full-stack"
   },
   "blogPage": {
     "title": "articles",
     "description": "retours de projets, tutoriels et ce que j'apprends en chemin.",
-    "noPosts": "pas encore d'articles. reviens bientôt !"
+    "noPosts": "pas encore d'articles. reviens bientôt !",
+    "seoTitle": "Blog — Lucas Zebre"
   },
   "blogPost": {
     "back": "← tous les articles",

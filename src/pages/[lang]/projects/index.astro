@@ -16,7 +16,7 @@ const t = useTranslations(lang);
 const projects = await getCollection(getCollectionName("projects", lang) as "projects" | "projects-fr");
 ---
 
-<BaseLayout title={`${t("projectsPage.title")} — Lucas Zebre`} description={t("projectsPage.description")} lang={lang}>
+<BaseLayout title={t("projectsPage.seoTitle")} description={t("projectsPage.description")} lang={lang}>
   <Work projects={projects} lang={lang} archiveHref="#all" headingLevel="h1" />
   <Archive projects={projects} lang={lang} />
 </BaseLayout>

@@ -19,7 +19,7 @@ const posts = (await getCollection(collectionName)).sort(
 const [latest, ...others] = posts;
 ---
 
-<BaseLayout title={`${t("blogPage.title")} — Lucas Zebre`} description={t("blogPage.description")} lang={lang}>
+<BaseLayout title={t("blogPage.seoTitle")} description={t("blogPage.description")} lang={lang}>
   <section class="flex flex-col gap-6">
     <h1 class="font-display text-[44px] sm:text-[56px] font-bold leading-[1.05] tracking-[-0.03em]">{t("blogPage.title")}</h1>
     <p class="max-w-[560px] text-soft">{t("blogPage.description")}</p>
