@@ -10,12 +10,10 @@ interface Props {
 const { lang = "en" } = Astro.props;
 const t = useTranslations(lang);
 
-// Bullet points are stored as a list in the i18n files: read them until a key is missing.
-const points = (key: string) => {
+// Lists are stored as arrays in the i18n files: read them until a key is missing.
+const list = (key: string) => {
   const out: string[] = [];
-  for (let i = 0; t(`experience.${key}.points.${i}`) !== `experience.${key}.points.${i}`; i++) {
-    out.push(t(`experience.${key}.points.${i}`));
-  }
+  for (let i = 0; t(`${key}.${i}`) !== `${key}.${i}`; i++) out.push(t(`${key}.${i}`));
   return out;
 };
 const host = (url: string) => new URL(url).host.replace(/^www\./, "");
@@ -26,43 +24,70 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, "");
   <ol class="flex flex-col gap-5">
     {
       experience.map((job) => (
-        <li class="flex flex-wrap gap-7 p-5 rounded-[20px] bg-surface border border-surface-light">
-          {job.image && (
-            <img
-              src={job.image}
-              alt={t(`experience.${job.key}.photoAlt`)}
-              loading="lazy"
-              class="flex-[1_1_320px] min-w-0 w-full max-w-[420px] self-center aspect-[3/2] object-cover rounded-xl"
-            />
-          )}
-          <div class="flex-[1_1_300px] min-w-0 flex flex-col gap-3.5">
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs">
-              {job.current && (
-                <span class="px-2.5 py-1 rounded-full bg-accent text-dark font-bold">{t("experience.now")}</span>
-              )}
-              <time datetime={job.start} class="text-muted">{t(`experience.${job.key}.dates`)}</time>
+        <li class="flex flex-col gap-7 p-5 sm:p-6 rounded-[20px] bg-surface border border-surface-light">
+          <div class="flex flex-wrap gap-7">
+            {job.image && (
+              <img
+                src={job.image}
+                alt={t(`experience.${job.key}.photoAlt`)}
+                loading="lazy"
+                class="flex-[1_1_320px] min-w-0 w-full max-w-[420px] self-center aspect-[3/2] object-cover rounded-xl"
+              />
+            )}
+            <div class="flex-[1_1_300px] min-w-0 flex flex-col justify-center gap-3.5">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs">
+                {job.current && (
+                  <span class="px-2.5 py-1 rounded-full bg-accent text-dark font-bold">{t("experience.now")}</span>
+                )}
+                <time datetime={job.start} class="text-muted">{t(`experience.${job.key}.dates`)}</time>
+              </div>
+              <h3 class="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.02em]">
+                {t(`experience.${job.key}.role`)} <span class="text-muted">@</span> {job.company.toLowerCase()}
+              </h3>
+              <p class="text-soft">{t(`experience.${job.key}.about`)}</p>
+              <a
+                href={job.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="self-start font-mono text-[13px] hover:text-accent transition-colors"
+              >
+                {host(job.url)} ↗
+              </a>
             </div>
-            <h3 class="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.02em]">
-              {t(`experience.${job.key}.role`)} <span class="text-muted">@</span> {job.company.toLowerCase()}
-            </h3>
-            <p class="text-soft">{t(`experience.${job.key}.about`)}</p>
-            <ul class="flex flex-col gap-2 text-[15px] text-soft">
-              {points(job.key).map((point) => (
-                <li class="flex gap-3">
-                  <span class="text-accent" aria-hidden="true">→</span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={job.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="self-start font-mono text-[13px] hover:text-accent transition-colors"
-            >
-              {host(job.url)} ↗
-            </a>
           </div>
+
+          {job.stats && (
+            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {job.stats.map((stat) => (
+                <div class="flex flex-col-reverse gap-1 p-4 rounded-xl border border-line">
+                  <dt class="text-[13px] leading-snug text-muted">{t(`experience.${job.key}.stats.${stat}.label`)}</dt>
+                  <dd class="font-display text-[32px] font-bold leading-none tracking-[-0.02em]">
+                    {t(`experience.${job.key}.stats.${stat}.value`)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <ul class="flex flex-col gap-3 text-[15px] text-soft">
+            {list(`experience.${job.key}.points`).map((point) => (
+              <li class="flex gap-3">
+                <span class="text-accent" aria-hidden="true">→</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+
+          {job.stack && (
+            <div class="flex flex-col gap-2.5">
+              <span class="font-mono text-xs text-muted">{t("experience.stackLabel")}</span>
+              <ul class="flex flex-wrap gap-2 font-mono text-xs">
+                {job.stack.map((tool) => (
+                  <li class="px-3 py-1.5 border border-line rounded-full">{tool.toLowerCase()}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </li>
       ))
     }

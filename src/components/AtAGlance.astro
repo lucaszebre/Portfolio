@@ -1,0 +1,31 @@
+---
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/utils";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+
+// The facts a recruiter scans for first, kept in src/i18n under glance.items.
+const items: { label: string; value: string }[] = [];
+for (let i = 0; t(`glance.items.${i}.label`) !== `glance.items.${i}.label`; i++) {
+  items.push({ label: t(`glance.items.${i}.label`), value: t(`glance.items.${i}.value`) });
+}
+---
+
+<section aria-labelledby="glance-title" class="flex flex-col gap-4">
+  <h2 id="glance-title" class="text-sm font-medium text-muted">{t("glance.title")}</h2>
+  <dl class="grid gap-px rounded-2xl overflow-hidden border border-surface-light bg-surface-light sm:grid-cols-2 lg:grid-cols-3">
+    {
+      items.map((item) => (
+        <div class="flex flex-col gap-1.5 p-5 bg-dark">
+          <dt class="font-mono text-xs text-muted">{item.label}</dt>
+          <dd class="text-[15px] leading-snug">{item.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
