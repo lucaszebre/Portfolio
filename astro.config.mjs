@@ -1,10 +1,11 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
-import vercel from "@astrojs/vercel";
+import cloudflare from "@astrojs/cloudflare";
 
 export default defineConfig({
+  site: "https://lucaszebre.com",
   integrations: [mdx()],
-  adapter: vercel(),
+  adapter: cloudflare(),
   i18n: {
     defaultLocale: "en",
     locales: ["en", "fr"],
