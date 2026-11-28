@@ -31,6 +31,7 @@ const otherLangPath = switchLangPath(Astro.url.pathname, otherLang);
   </div>
 
   <nav aria-label="Main" class="flex flex-wrap items-center gap-x-[22px] gap-y-2">
+    <a href={`/${lang}/#experience`} class="hover:text-accent transition-colors">{t("nav.experience")}</a>
     <a href={`/${lang}/#work`} class="hover:text-accent transition-colors">{t("nav.work")}</a>
     {showBlog && <a href={`/${lang}/blog/`} class="hover:text-accent transition-colors">{t("nav.blog")}</a>}
     <a href={`/${lang}/#about`} class="hover:text-accent transition-colors">{t("nav.about")}</a>

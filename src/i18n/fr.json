@@ -5,6 +5,7 @@
   },
   "nav": {
     "work": "projets",
+    "experience": "expérience",
     "blog": "blog",
     "about": "à propos",
     "cv": "cv.pdf ↓",
@@ -118,5 +119,21 @@
     "title": "en écoute",
     "close": "fermer le lecteur",
     "frame": "Lecteur Spotify"
+  },
+  "experience": {
+    "title": "expérience",
+    "now": "aujourd'hui",
+    "visit": "visiter",
+    "holis": {
+      "role": "développeur full-stack",
+      "dates": "sept. 2024 → aujourd'hui",
+      "about": "holis est une plateforme d'analyse de cycle de vie et d'éco-conception : les entreprises l'utilisent pour mesurer, réduire et expliquer l'impact environnemental de leurs produits.",
+      "points": [
+        "simplifié l'ux et l'ui qui présentent les résultats environnementaux et sociaux.",
+        "ajouté de nouveaux graphiques et fonctionnalités visuelles pour aider les équipes à bâtir leurs stratégies d'éco-conception.",
+        "géré les utilisateurs et les droits d'accès sur la plateforme."
+      ],
+      "photoAlt": "L'équipe Holis"
+    }
   }
 }

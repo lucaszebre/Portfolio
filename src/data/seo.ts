@@ -1,4 +1,4 @@
-import { socialLinks, mostUsed } from "@/data/site";
+import { socialLinks, mostUsed, experience } from "@/data/site";
 import type { Lang } from "@/i18n/utils";
 
 export const SITE_URL = "https://lucaszebre.com";
@@ -14,6 +14,9 @@ export function personLd(lang: Lang) {
     jobTitle: lang === "fr" ? "Développeur full-stack" : "Full-stack developer",
     sameAs: Object.values(socialLinks),
     knowsAbout: [...mostUsed],
+    worksFor: experience
+      .filter((job) => job.current)
+      .map((job) => ({ "@type": "Organization", name: job.company, url: job.url })),
   };
 }
 

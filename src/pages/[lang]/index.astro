@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/Hero.astro";
 import Skills from "@/components/Skills.astro";
 import VideoCv from "@/components/VideoCv.astro";
+import Experience from "@/components/Experience.astro";
 import Work from "@/components/Work.astro";
 import Archive from "@/components/Archive.astro";
 import Passions from "@/components/Passions.astro";
@@ -28,6 +29,7 @@ const posts = await getCollection(getCollectionName("blog", lang) as "blog" | "b
 <BaseLayout title={t("site.title")} description={t("site.description")} lang={lang} jsonLd={[personLd(lang), websiteLd(lang)]}>
   <Hero lang={lang} />
   <Skills lang={lang} />
+  <Experience lang={lang} />
   <VideoCv lang={lang} />
   <Work projects={projects} lang={lang} preAiLimit={3} archiveHref="#all" />
   <Archive projects={projects} lang={lang} />
