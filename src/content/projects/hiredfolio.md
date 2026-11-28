@@ -5,7 +5,7 @@ summary: "a job tracker that tailors your resume to every posting and tracks eac
 era: "after-ai"
 url: "https://hiredfolio.com"
 tags: []
-image: "/assets/hiredfolio.png"
+image: "/assets/hiredfolio.webp"
 order: 1
 ---
 

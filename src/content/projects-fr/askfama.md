@@ -4,6 +4,7 @@ description: "Écrivez un post une fois et askfama le publie sur TikTok, Instagr
 summary: "écris un post une fois, il part sur tiktok, instagram et youtube à l'heure choisie."
 era: "after-ai"
 url: "https://askfama.com"
+image: "/assets/askfama.webp"
 tags: []
 order: 2
 ---
