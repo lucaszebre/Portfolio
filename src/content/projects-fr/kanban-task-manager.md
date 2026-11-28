@@ -1,6 +1,7 @@
 ---
 title: "Gestionnaire de Tâches Kanban"
 description: "Un tableau kanban moderne construit avec Vite.js, Hono, React 19 et PostgreSQL pour une gestion efficace des tâches."
+summary: "tableaux, colonnes et tâches en glisser-déposer, avec une api hono et postgres."
 tags: ["Vite.js", "Hono", "React 19", "PostgreSQL", "Cloudflare"]
 image: "/assets/Kanban.jpg"
 demoUrl: "https://kanbanwithapi.onrender.com"

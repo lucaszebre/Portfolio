@@ -1,6 +1,7 @@
 ---
 title: "Chat Pet"
 description: "An AI-powered pet companion app using Gemini API, built with Vite.js, Hono, and Better Auth."
+summary: "an ai pet you can talk to, on gemini."
 tags: ["Vite.js", "Hono", "Gemini API", "Cloudflare", "Better Auth"]
 image: "/assets/chatpet.png"
 demoUrl: "https://chatpet.yakirisk.workers.dev/"

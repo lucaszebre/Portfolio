@@ -1,0 +1,57 @@
+---
+import BlogCard from "@/components/BlogCard.astro";
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/utils";
+import type { CollectionEntry } from "astro:content";
+
+type Post = CollectionEntry<"blog"> | CollectionEntry<"blog-fr">;
+
+interface Props {
+  posts: Post[];
+  lang?: Lang;
+}
+
+const { posts, lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+const sorted = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const [latest, ...others] = sorted;
+const more = others.slice(0, 2);
+---
+
+<section id="blog" aria-labelledby="blog-title" class="flex flex-col gap-6 scroll-mt-8">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 id="blog-title" class="font-display text-3xl sm:text-[36px] font-bold tracking-[-0.02em]">{t("blog.title")}</h2>
+    <a href={`/${lang}/blog`} class="font-mono text-[13px] hover:text-accent transition-colors">{t("blog.all")}</a>
+  </div>
+  <p class="max-w-[560px] text-soft">{t("blog.intro")}</p>
+  {
+    latest && (
+      <BlogCard
+        title={latest.data.title}
+        description={latest.data.description}
+        pubDate={latest.data.pubDate}
+        tags={latest.data.tags}
+        slug={latest.id}
+        lang={lang}
+        latest
+      />
+    )
+  }
+  {
+    more.length > 0 && (
+      <div class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))]">
+        {more.map((post) => (
+          <BlogCard
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            tags={post.data.tags}
+            slug={post.id}
+            lang={lang}
+          />
+        ))}
+      </div>
+    )
+  }
+  {sorted.length < 3 && <p class="font-mono text-xs text-muted">{t("blog.more")}</p>}
+</section>

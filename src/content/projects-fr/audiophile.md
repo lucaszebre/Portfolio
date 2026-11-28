@@ -1,6 +1,7 @@
 ---
 title: "Audiophile E-Commerce"
 description: "Un site e-commerce multi-pages pour des produits audio construit avec React.js."
+summary: "un site e-commerce audio multi-pages."
 tags: ["React.js"]
 image: "/assets/Audiophile.jpg"
 demoUrl: "https://lucaszebre.github.io/AudiophileEcommerce/"

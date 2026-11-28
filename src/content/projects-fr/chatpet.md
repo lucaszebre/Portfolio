@@ -1,6 +1,7 @@
 ---
 title: "Chat Pet"
 description: "Une application de compagnon virtuel alimentée par l'IA utilisant l'API Gemini, construite avec Vite.js, Hono et Better Auth."
+summary: "un animal virtuel avec qui discuter, propulsé par gemini."
 tags: ["Vite.js", "Hono", "Gemini API", "Cloudflare", "Better Auth"]
 image: "/assets/chatpet.png"
 demoUrl: "https://chatpet.yakirisk.workers.dev/"

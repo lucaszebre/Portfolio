@@ -14,16 +14,28 @@
   }
 
   body {
-    font-family: "Space Grotesk", sans-serif;
-    background-color: #151515;
-    color: #e0e0e0;
+    font-family: "Inter", system-ui, sans-serif;
+    background-color: #0a0a0a;
+    color: #fafafa;
+    line-height: 1.6;
     overflow-x: hidden;
     min-height: 100vh;
   }
 
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e8ff59;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
   ::selection {
-    background-color: #00ff8044;
-    color: #ffffff;
+    background-color: #e8ff59;
+    color: #0a0a0a;
   }
 }
 
@@ -38,7 +50,7 @@
     font-weight: 700;
     margin-bottom: 1.5rem;
     color: #ffffff;
-    border-bottom: 3px solid #00ff80;
+    border-bottom: 3px solid #e8ff59;
     padding-bottom: 0.75rem;
   }
 
@@ -59,7 +71,7 @@
     top: 0.25rem;
     bottom: 0.25rem;
     width: 4px;
-    background: linear-gradient(to bottom, #00ff80, #00cc66);
+    background: #e8ff59;
     border-radius: 2px;
   }
 
@@ -73,7 +85,7 @@
 
   .prose p {
     margin-bottom: 1.5rem;
-    color: #cccccc;
+    color: #d4d4d4;
   }
 
   .prose img {
@@ -97,21 +109,21 @@
   }
 
   .prose a {
-    color: #00ff80;
+    color: #e8ff59;
     text-decoration: underline;
     text-underline-offset: 2px;
     transition: color 0.2s;
   }
 
   .prose a:hover {
-    color: #00cc66;
+    color: #d6f032;
   }
 
   .prose ul,
   .prose ol {
     margin-bottom: 1.5rem;
     padding-left: 1.5rem;
-    color: #cccccc;
+    color: #d4d4d4;
   }
 
   .prose li {
@@ -119,122 +131,68 @@
   }
 
   .prose blockquote {
-    border-left: 4px solid #00ff80;
+    border-left: 4px solid #e8ff59;
     padding: 1rem 1.5rem;
     margin: 2rem 0;
     font-style: italic;
     color: #aaaaaa;
-    background-color: #1a1a1a;
+    background-color: #151515;
     border-radius: 0 8px 8px 0;
   }
 
   .prose code {
-    background-color: #222222;
+    background-color: #1c1c1c;
     padding: 0.15rem 0.4rem;
     border-radius: 4px;
     font-size: 0.9em;
-    color: #00ff80;
+    color: #e8ff59;
   }
 
   .prose pre {
-    background-color: #1a1a1a;
+    background-color: #151515;
     padding: 1.25rem;
     border-radius: 8px;
     overflow-x: auto;
     margin-bottom: 1.5rem;
-    border: 1px solid #2a2a2a;
+    border: 1px solid #262626;
   }
 
   .prose pre code {
     background: none;
     padding: 0;
-    color: #cccccc;
+    color: #d4d4d4;
   }
 
   .prose hr {
     border: none;
-    border-top: 1px solid #2a2a2a;
+    border-top: 1px solid #262626;
     margin: 2rem 0;
   }
 }
 
-.nav-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 50;
-  transition: transform 0.3s ease;
+.logo-hop {
+  animation: zebra-hop 0.5s ease;
 }
 
-.nav-header.nav-hidden {
-  transform: translateY(-100%);
-}
-
-dialog.drawer-dialog {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: auto;
-  margin: 0;
-  margin-left: auto;
-  padding: 0;
-  max-width: 320px;
-  width: 100%;
-  height: 100vh;
-  max-height: 100vh;
-  border: none;
-  border-radius: 0;
-  background-color: #1a1a1a;
-  color: #e0e0e0;
-  overflow-y: auto;
-  animation: slideInRight 0.3s ease forwards;
-}
-
-dialog.drawer-dialog[open] {
-  animation: slideInRight 0.3s ease forwards;
-}
-
-dialog.drawer-dialog.closing {
-  animation: slideOutRight 0.3s ease forwards;
-}
-
-dialog.drawer-dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-@keyframes slideInRight {
-  from {
-    transform: translateX(100%);
+@keyframes zebra-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
   }
-  to {
-    transform: translateX(0);
+  40% {
+    transform: translateY(-8px) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(0) rotate(3deg);
   }
 }
 
-@keyframes slideOutRight {
-  from {
-    transform: translateX(0);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    transform: translateX(100%);
-  }
-}
-
-.logo-spin {
-  display: inline-block;
-  animation: spin360 0.5s ease;
-}
-
-@keyframes spin360 {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+  .logo-hop {
+    animation: none;
   }
 }
 
@@ -243,9 +201,9 @@ dialog.drawer-dialog::backdrop {
   bottom: 2rem;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background-color: #1a1a1a;
-  color: #00ff80;
-  border: 1px solid #222222;
+  background-color: #151515;
+  color: #e8ff59;
+  border: 1px solid #1c1c1c;
   padding: 0.75rem 1.5rem;
   border-radius: 0.75rem;
   font-size: 0.875rem;

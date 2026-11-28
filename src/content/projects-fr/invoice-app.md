@@ -1,6 +1,7 @@
 ---
 title: "Application de Factures"
 description: "Une application de gestion de factures construite avec React.js, Firebase, TypeScript et Material UI."
+summary: "créer, suivre et clôturer des factures."
 tags: ["React.js", "Firebase", "TypeScript", "Material UI"]
 image: "/assets/Invoice.jpg"
 demoUrl: "https://invoice-lovat.vercel.app/connexion"

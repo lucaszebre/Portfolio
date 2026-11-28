@@ -13,13 +13,16 @@ const projectSchema = z.object({
   title: z.string(),
   description: z.string(),
   tags: z.array(z.string()),
-  image: z.string(),
+  image: z.string().optional(),
+  summary: z.string().optional(),
+  era: z.enum(["after-ai", "pre-ai"]).default("pre-ai"),
+  url: z.string().optional(),
   demoUrl: z.string().optional(),
   codeUrl: z.string().optional(),
   frontendCodeUrl: z.string().optional(),
   backendCodeUrl: z.string().optional(),
   featured: z.boolean().default(false),
-  date: z.coerce.date(),
+  date: z.coerce.date().optional(),
   order: z.number().default(0),
 });
 

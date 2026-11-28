@@ -1,0 +1,76 @@
+---
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/utils";
+import type { CollectionEntry } from "astro:content";
+
+type Project = CollectionEntry<"projects"> | CollectionEntry<"projects-fr">;
+
+interface Props {
+  projects: Project[];
+  lang?: Lang;
+}
+
+const { projects, lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+
+const rows = projects
+  .filter((p) => p.data.era === "pre-ai")
+  .sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
+
+const cell = "py-[9px] pr-4 border-b border-row";
+---
+
+<section id="all" aria-labelledby="archive-title" class="flex flex-col gap-3.5 scroll-mt-8">
+  <h2 id="archive-title" class="font-display text-2xl font-bold tracking-[-0.01em]">{t("archive.title")}</h2>
+  <div class="overflow-x-auto px-5 py-2 border border-surface-light rounded-2xl">
+    <table class="w-full min-w-[620px] border-collapse font-mono text-[13px]">
+      <thead>
+        <tr class="text-muted text-left">
+          <th scope="col" class="font-normal py-2.5 pr-4 border-b border-surface-light">{t("archive.date")}</th>
+          <th scope="col" class="font-normal py-2.5 pr-4 border-b border-surface-light">{t("archive.name")}</th>
+          <th scope="col" class="font-normal py-2.5 pr-4 border-b border-surface-light">{t("archive.stack")}</th>
+          <th scope="col" class="font-normal py-2.5 border-b border-surface-light text-right">{t("archive.links")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((p, i) => {
+            const last = i === rows.length - 1 ? "border-b-0" : "";
+            const code = p.data.codeUrl ?? p.data.frontendCodeUrl;
+            return (
+              <tr>
+                <td class:list={[cell, last, "text-muted whitespace-nowrap"]}>{p.data.date?.toISOString().slice(0, 7)}</td>
+                <td class:list={[cell, last, "font-medium"]}>
+                  <a href={`/${lang}/projects/${p.id}`} class="hover:text-accent transition-colors">
+                    {p.data.title.toLowerCase()}
+                  </a>
+                  {p.data.featured && <span class="text-accent"> ★</span>}
+                </td>
+                <td class:list={[cell, last, "text-muted"]}>{p.data.tags.join(" · ").toLowerCase()}</td>
+                <td class:list={[cell, last, "pr-0 text-right whitespace-nowrap"]}>
+                  <span class="inline-flex gap-3">
+                    {p.data.demoUrl && (
+                      <a href={p.data.demoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
+                        {t("archive.demo")}
+                      </a>
+                    )}
+                    {code && (
+                      <a href={code} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
+                        {t("archive.src")}
+                      </a>
+                    )}
+                    {!p.data.demoUrl && !code && (
+                      <a href={`/${lang}/projects/${p.id}`} class="hover:text-accent transition-colors">
+                        {t("archive.read")}
+                      </a>
+                    )}
+                  </span>
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

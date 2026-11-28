@@ -1,6 +1,7 @@
 ---
 title: "Designo Multi-Page"
 description: "A multi-page creative agency website built with React.js featuring responsive design and form validation."
+summary: "a multi-page creative agency site."
 tags: ["React.js"]
 image: "/assets/Designo.jpg"
 demoUrl: "https://lucaszebre.github.io/Designo/#/"

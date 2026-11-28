@@ -1,5 +1,7 @@
 ---
-import { getLangFromUrl, useTranslations, switchLangPath, languages } from "@/i18n/utils";
+import Zebra from "@/components/Zebra.astro";
+import { getCvLink } from "@/data/site";
+import { getLangFromUrl, useTranslations, switchLangPath } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
 
 interface Props {
@@ -9,246 +11,71 @@ interface Props {
 const { lang: langProp } = Astro.props;
 const lang = langProp ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-const navLinks = [
-  { href: `/${lang}`, label: t("nav.home") },
-  { href: `/${lang}/projects`, label: t("nav.projects") },
-  { href: `/${lang}/blog`, label: t("nav.blog") },
-];
-
-const currentPath = Astro.url.pathname;
-const otherLang = lang === "en" ? "fr" : "en";
-const otherLangPath = switchLangPath(currentPath, otherLang);
+const otherLang: Lang = lang === "en" ? "fr" : "en";
+const otherLangPath = switchLangPath(Astro.url.pathname, otherLang);
 ---
 
-<header class="nav-header bg-dark/95 backdrop-blur-md border-b border-surface-light/50">
-  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <nav class="flex items-center justify-between">
-      <button
-        id="logo-easter-egg"
-        class="logo-text text-xl font-bold text-white hover:text-accent transition-colors cursor-pointer"
-      >
-        lucas<span class="text-accent">zebre</span>
-      </button>
-
-      <div class="hidden md:flex items-center gap-6">
-        {
-          navLinks.map((link) => (
-            <a
-              href={link.href}
-              class:list={[
-                "text-sm font-medium transition-colors",
-                currentPath === link.href || (link.href === `/${lang}` && currentPath === `/${lang}/`)
-                  ? "text-accent"
-                  : "text-muted hover:text-white",
-              ]}
-            >
-              {link.label}
-            </a>
-          ))
-        }
-        <a
-          href={otherLangPath}
-          class="text-sm font-medium text-muted hover:text-accent transition-colors border border-surface-light rounded px-2 py-0.5"
-        >
-          {languages[otherLang]}
-        </a>
-      </div>
-
-      <button
-        id="drawer-toggle"
-        class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 text-muted hover:text-white transition-colors"
-        aria-label="Open menu"
-        aria-expanded="false"
-      >
-        <span class="hamburger-line block w-6 h-0.5 bg-current transition-all duration-300 origin-center"></span>
-        <span class="hamburger-line block w-6 h-0.5 bg-current transition-all duration-300 origin-center"></span>
-        <span class="hamburger-line block w-6 h-0.5 bg-current transition-all duration-300 origin-center"></span>
-      </button>
-    </nav>
+<header class="w-full max-w-[960px] mx-auto px-6 pt-7 flex flex-wrap items-center justify-between gap-4 font-mono text-[13px]">
+  <div class="flex items-center gap-2">
+    <button
+      id="logo-easter-egg"
+      type="button"
+      aria-label="zebra"
+      class="w-[52px] h-[44px] flex items-center justify-center rounded-lg"
+    >
+      <Zebra id="zebra-logo" class="logo-mark w-[52px] h-[38px]" />
+    </button>
+    <a href={`/${lang}`} aria-label={t("nav.home")} class="font-display font-bold text-[17px] hover:text-accent transition-colors">
+      lucas zebre
+    </a>
   </div>
+
+  <nav aria-label="Main" class="flex flex-wrap items-center gap-x-[22px] gap-y-2">
+    <a href={`/${lang}/#work`} class="hover:text-accent transition-colors">{t("nav.work")}</a>
+    <a href={`/${lang}/blog`} class="hover:text-accent transition-colors">{t("nav.blog")}</a>
+    <a href={`/${lang}/#about`} class="hover:text-accent transition-colors">{t("nav.about")}</a>
+    <a href={getCvLink(lang)} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">{t("nav.cv")}</a>
+    <span class="flex gap-2">
+      <span class="text-accent" aria-current="true">{lang}</span>
+      <a href={otherLangPath} lang={otherLang} class="text-muted hover:text-accent transition-colors">{otherLang}</a>
+    </span>
+    <a
+      href={`/${lang}/#contact`}
+      class="inline-flex items-center h-11 px-[18px] rounded-full bg-accent text-dark font-bold hover:bg-accent-hover transition-colors"
+    >
+      {t("nav.sayHi")}
+    </a>
+  </nav>
 </header>
 
-<dialog id="mobile-drawer" class="drawer-dialog">
-  <div class="flex flex-col h-full">
-    <div class="flex items-center justify-between p-6 border-b border-surface-light/50">
-      <span class="text-xl font-bold text-white">
-        lucas<span class="text-accent">zebre</span>
-      </span>
-      <button
-        id="drawer-close"
-        class="flex items-center justify-center w-10 h-10 text-muted hover:text-white transition-colors"
-        aria-label="Close menu"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <nav class="flex flex-col gap-2 p-6">
-      {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="drawer-link text-lg font-medium py-3 px-4 rounded-lg transition-colors"
-            class:list={[
-              currentPath === link.href || (link.href === `/${lang}` && currentPath === `/${lang}/`)
-                ? "text-accent bg-accent/10"
-                : "text-muted hover:text-white hover:bg-surface-light",
-            ]}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <div class="mt-4 pt-4 border-t border-surface-light/50">
-        <a
-          href={otherLangPath}
-          class="drawer-link text-sm font-medium text-muted hover:text-accent transition-colors border border-surface-light rounded-lg px-4 py-3 block"
-        >
-          {languages[otherLang]}
-        </a>
-      </div>
-    </nav>
-  </div>
-</dialog>
-
 <script>
-  const header = document.querySelector(".nav-header") as HTMLElement;
-  const dialog = document.getElementById("mobile-drawer") as HTMLDialogElement;
-  const toggleBtn = document.getElementById("drawer-toggle");
-  const closeBtn = document.getElementById("drawer-close");
-  const hamburgerLines = toggleBtn?.querySelectorAll(".hamburger-line");
-  const drawerLinks = dialog?.querySelectorAll(".drawer-link");
-
-  let lastScrollY = window.scrollY;
-  let ticking = false;
-  let drawerOpen = false;
-
-  function openDrawer() {
-    if (!dialog) return;
-    drawerOpen = true;
-    dialog.showModal();
-    toggleBtn?.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
-    animateHamburger(true);
-  }
-
-  function closeDrawer() {
-    if (!dialog || !drawerOpen) return;
-    dialog.classList.add("closing");
-    setTimeout(() => {
-      dialog.close();
-      dialog.classList.remove("closing");
-      drawerOpen = false;
-      toggleBtn?.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-      animateHamburger(false);
-    }, 280);
-  }
-
-  function animateHamburger(isOpen: boolean) {
-    if (!hamburgerLines) return;
-    const lines = Array.from(hamburgerLines) as HTMLElement[];
-    if (isOpen) {
-      lines[0].style.transform = "translateY(8px) rotate(45deg)";
-      lines[1].style.opacity = "0";
-      lines[2].style.transform = "translateY(-8px) rotate(-45deg)";
-    } else {
-      lines[0].style.transform = "";
-      lines[1].style.opacity = "";
-      lines[2].style.transform = "";
-    }
-  }
-
-  toggleBtn?.addEventListener("click", () => {
-    if (drawerOpen) {
-      closeDrawer();
-    } else {
-      openDrawer();
-    }
-  });
-
-  closeBtn?.addEventListener("click", closeDrawer);
-
-  dialog?.addEventListener("click", (e: MouseEvent) => {
-    const rect = dialog.getBoundingClientRect();
-    if (
-      e.clientX < rect.left ||
-      e.clientX > rect.right ||
-      e.clientY < rect.top ||
-      e.clientY > rect.bottom
-    ) {
-      closeDrawer();
-    }
-  });
-
-  dialog?.addEventListener("cancel", (e: Event) => {
-    e.preventDefault();
-    closeDrawer();
-  });
-
-  drawerLinks?.forEach((link) => {
-    link.addEventListener("click", () => {
-      closeDrawer();
-    });
-  });
-
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        if (drawerOpen) {
-          ticking = false;
-          return;
-        }
-
-        const currentScrollY = window.scrollY;
-
-        if (currentScrollY <= 0) {
-          header?.classList.remove("nav-hidden");
-        } else if (currentScrollY > lastScrollY) {
-          header?.classList.add("nav-hidden");
-        } else {
-          header?.classList.remove("nav-hidden");
-        }
-
-        lastScrollY = currentScrollY;
-        ticking = false;
-      });
-      ticking = true;
-    }
-  });
-
   const logoBtn = document.getElementById("logo-easter-egg");
+  const mark = logoBtn?.querySelector(".logo-mark");
   let clickCount = 0;
   let toastTimeout: ReturnType<typeof setTimeout>;
 
   const messages = [
     "You found me! I'm hiding in the code 🎉",
     "Fun fact: this portfolio was built with way too much coffee ☕",
-    "You clicked the logo. Brave choice.",
+    "You clicked the zebra. Brave choice.",
     "Stop poking me, I'm trying to work here 😤",
-    "lucaszebre? More like lucasZEBRE if you know what I mean",
+    "lucaszebre? More like lucasZEBRA if you know what I mean 🦓",
     "The secret to good code? Delete the comments.",
     "404: Social life not found 🖥️",
   ];
 
   function showToast(message: string) {
-    const existing = document.getElementById("easter-toast");
-    if (existing) existing.remove();
+    document.getElementById("easter-toast")?.remove();
     clearTimeout(toastTimeout);
 
     const toast = document.createElement("div");
     toast.id = "easter-toast";
     toast.className = "easter-toast";
+    toast.setAttribute("role", "status");
     toast.textContent = message;
     document.body.appendChild(toast);
 
-    requestAnimationFrame(() => {
-      toast.classList.add("easter-toast-visible");
-    });
+    requestAnimationFrame(() => toast.classList.add("easter-toast-visible"));
 
     toastTimeout = setTimeout(() => {
       toast.classList.remove("easter-toast-visible");
@@ -258,13 +85,11 @@ const otherLangPath = switchLangPath(currentPath, otherLang);
 
   logoBtn?.addEventListener("click", () => {
     clickCount++;
-
-    logoBtn.classList.add("logo-spin");
-    setTimeout(() => logoBtn.classList.remove("logo-spin"), 500);
+    mark?.classList.add("logo-hop");
+    setTimeout(() => mark?.classList.remove("logo-hop"), 500);
 
     if (clickCount >= 5) {
-      const msg = messages[Math.floor(Math.random() * messages.length)];
-      showToast(msg);
+      showToast(messages[Math.floor(Math.random() * messages.length)]);
       clickCount = 0;
     }
   });

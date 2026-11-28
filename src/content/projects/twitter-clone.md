@@ -1,6 +1,7 @@
 ---
 title: "Twitter Clone"
 description: "A Twitter clone built with PHP, MySQL, and jQuery featuring real-time tweets and user interactions."
+summary: "php, mysql and jquery, the old way."
 tags: ["PHP", "jQuery", "MySQL"]
 image: "/assets/twitter.png"
 featured: false
