@@ -3,7 +3,7 @@ title: "Audiophile E-Commerce"
 description: "A multi-page e-commerce website for audio products built with React.js."
 summary: "a multi-page audio e-commerce site."
 tags: ["React.js"]
-image: "/assets/Audiophile.jpg"
+image: "/assets/Audiophile.webp"
 demoUrl: "https://lucaszebre.github.io/AudiophileEcommerce/"
 codeUrl: "https://github.com/lucaszebre/AudiophileEcommerce"
 featured: false
@@ -11,7 +11,7 @@ date: 2024-11-05
 order: 8
 ---
 
-![App Screenshot](/assets/Audiophile.jpg)
+![App Screenshot](/assets/Audiophile.webp)
 
 A multi-page e-commerce website for Audiophile audio products built with React.js. Browse products, manage a cart, and complete checkout.
 

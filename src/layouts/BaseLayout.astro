@@ -1,8 +1,10 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import MusicPlayer from "@/components/MusicPlayer.astro";
+import { switchLangPath, languages } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
 
 interface Props {
@@ -16,6 +18,18 @@ const {
   description = "Lucas Zebre — Full-stack developer portfolio",
   lang = "en",
 } = Astro.props;
+
+const site = Astro.site ?? new URL("https://lucaszebre.com");
+const path = Astro.url.pathname;
+const canonical = new URL(path, site).href;
+const localized = Object.keys(languages).some((l) => path === `/${l}` || path.startsWith(`/${l}/`));
+const alternates = localized
+  ? (Object.keys(languages) as Lang[]).map((l) => {
+      const p = switchLangPath(path, l);
+      return { lang: l, href: new URL(path.endsWith("/") && !p.endsWith("/") ? `${p}/` : p, site).href };
+    })
+  : [];
+const ogImage = new URL(`/og-${lang}.png`, site).href;
 ---
 
 <!doctype html>
@@ -26,6 +40,24 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0A0A0A" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {localized && <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === "en")?.href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lucas Zebre" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lucas Zebre, full-stack developer" />
+    <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ZebreLucas" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -36,6 +68,7 @@ const {
       rel="stylesheet"
     />
     <title>{title}</title>
+    <ClientRouter />
   </head>
   <body class="flex flex-col min-h-screen">
     <Header lang={lang} />

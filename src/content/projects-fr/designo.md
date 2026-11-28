@@ -3,7 +3,7 @@ title: "Designo Multi-Pages"
 description: "Un site multi-pages d'agence créative construit avec React.js avec un design responsive et validation de formulaire."
 summary: "le site multi-pages d'une agence créative."
 tags: ["React.js"]
-image: "/assets/Designo.jpg"
+image: "/assets/Designo.webp"
 demoUrl: "https://lucaszebre.github.io/Designo/#/"
 codeUrl: "https://github.com/lucaszebre/Designo"
 featured: false
@@ -11,7 +11,7 @@ date: 2024-09-15
 order: 9
 ---
 
-![Capture d'écran](/assets/Designo.jpg)
+![Capture d'écran](/assets/Designo.webp)
 
 Un site multi-pages pour Designo, une agence de design créatif. Construit avec React.js pour reproduire fidèlement le design fourni.
 

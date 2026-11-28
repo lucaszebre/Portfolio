@@ -3,14 +3,14 @@ title: "Previously On"
 description: "A TV series and movie tracker built with React.js and the BetaSeries API."
 summary: "a tracker for the shows i watch."
 tags: ["React.js", "React Query", "BetaSeries API"]
-image: "/assets/previously_on.png"
+image: "/assets/previously_on.webp"
 demoUrl: "https://previously-on-eight.vercel.app/"
 featured: false
 date: 2025-10-05
 order: 4
 ---
 
-![App Screenshot](/assets/previously_on.png)
+![App Screenshot](/assets/previously_on.webp)
 
 Previously On is a web application for tracking favorite TV series and movies. Built with Next.js and the BetaSeries API, it provides a comprehensive platform for managing watched content and exploring new shows.
 
