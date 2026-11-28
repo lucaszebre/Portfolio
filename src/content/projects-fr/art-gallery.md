@@ -1,6 +1,7 @@
 ---
 title: "Galerie d'Art"
 description: "Un site de galerie d'art avec diaporama construit avec React.js comprenant une visionneuse et un design responsive."
+summary: "un diaporama de galerie d'art."
 tags: ["React.js"]
 image: "/assets/images/thumbnail-project-6-large.webp"
 demoUrl: "https://lucaszebre.github.io/Galleria-App/"

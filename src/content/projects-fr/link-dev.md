@@ -1,6 +1,7 @@
 ---
 title: "Link Dev"
 description: "Une application de link tree pour développeurs construite avec React.js, Supabase et Material UI."
+summary: "un link tree pour développeurs."
 tags: ["React.js", "Supabase", "PostgreSQL", "Material UI"]
 image: "/assets/LinkDev.jpg"
 demoUrl: "https://linkdev2.vercel.app/"

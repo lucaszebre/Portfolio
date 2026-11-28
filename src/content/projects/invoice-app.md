@@ -1,6 +1,7 @@
 ---
 title: "Invoice App"
 description: "An invoice management application built with React.js, Firebase, TypeScript, and Material UI."
+summary: "create, track and close invoices."
 tags: ["React.js", "Firebase", "TypeScript", "Material UI"]
 image: "/assets/Invoice.jpg"
 demoUrl: "https://invoice-lovat.vercel.app/connexion"

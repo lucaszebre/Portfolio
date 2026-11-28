@@ -1,6 +1,7 @@
 ---
 title: "Kanban Task Manager"
 description: "A modern kanban board built with Vite.js, Hono, React 19 and PostgreSQL for efficient task management."
+summary: "boards, columns and drag-and-drop tasks, backed by a hono api and postgres."
 tags: ["Vite.js", "Hono", "React 19", "PostgreSQL", "Cloudflare"]
 image: "/assets/Kanban.jpg"
 demoUrl: "https://kanbanwithapi.onrender.com"

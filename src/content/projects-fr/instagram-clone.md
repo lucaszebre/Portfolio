@@ -1,6 +1,7 @@
 ---
 title: "Clone Instagram"
 description: "Un clone d'Instagram construit avec Next.js, Prisma et Pusher avec des mises à jour en temps réel et partage d'images."
+summary: "posts, likes et commentaires en temps réel."
 tags: ["Next.js", "Supabase Auth", "PostgreSQL", "Prisma"]
 image: "/assets/instagram.jpg"
 demoUrl: "https://instaclone-gules-one.vercel.app/auth"

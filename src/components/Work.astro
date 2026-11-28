@@ -1,0 +1,135 @@
+---
+import ProjectCard from "@/components/ProjectCard.astro";
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/utils";
+import type { CollectionEntry } from "astro:content";
+
+type Project = CollectionEntry<"projects"> | CollectionEntry<"projects-fr">;
+
+interface Props {
+  projects: Project[];
+  lang?: Lang;
+  /** How many pre-ai cards to show under the featured one (all when omitted). */
+  preAiLimit?: number;
+  archiveHref?: string;
+  headingLevel?: "h1" | "h2";
+}
+
+const { projects, lang = "en", preAiLimit, archiveHref, headingLevel = "h2" } = Astro.props;
+const t = useTranslations(lang);
+const Heading = headingLevel;
+
+const byOrder = [...projects].sort((a, b) => a.data.order - b.data.order);
+const afterAi = byOrder.filter((p) => p.data.era === "after-ai");
+const preAi = byOrder.filter((p) => p.data.era === "pre-ai");
+const featured = preAi.find((p) => p.data.featured);
+const rest = preAi.filter((p) => p !== featured);
+const grid = preAiLimit === undefined ? rest : rest.slice(0, preAiLimit);
+
+const host = (url?: string) => (url ? new URL(url).host.replace(/^www\./, "") : "");
+const stack = (p: Project) => p.data.tags.join(" · ").toLowerCase();
+---
+
+<section id="work" aria-labelledby="work-title" class="flex flex-col gap-7 scroll-mt-8">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <Heading id="work-title" class="font-display text-3xl sm:text-[36px] font-bold tracking-[-0.02em]">{t("work.title")}</Heading>
+    {
+      archiveHref && (
+        <a href={archiveHref} class="font-mono text-[13px] hover:text-accent transition-colors">
+          {t("work.archiveLink")}
+        </a>
+      )
+    }
+  </div>
+
+  {
+    afterAi.length > 0 && (
+      <div class="flex flex-col gap-5 mb-10">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3 py-[5px] rounded-full bg-accent text-dark font-mono text-xs font-bold">{t("work.afterAi")}</span>
+          <span class="text-muted text-[15px]">{t("work.afterAiText")}</span>
+        </div>
+        <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))]">
+          {afterAi.map((p) => (
+            <a
+              href={p.data.url ?? `/${lang}/projects/${p.id}`}
+              target={p.data.url ? "_blank" : undefined}
+              rel={p.data.url ? "noopener noreferrer" : undefined}
+              class="group flex flex-col gap-3.5 p-4 rounded-[20px] bg-surface border border-surface-light hover:border-line transition-colors"
+            >
+              {p.data.image ? (
+                <img
+                  src={p.data.image}
+                  alt=""
+                  loading="lazy"
+                  class="w-full aspect-[16/10] object-cover object-left rounded-xl"
+                />
+              ) : (
+                <span class="w-full aspect-[16/10] rounded-xl bg-dark border border-surface-light flex flex-col items-start justify-end gap-1 p-6">
+                  <span class="font-display text-[clamp(28px,4vw,40px)] font-bold leading-none tracking-[-0.03em]">{p.data.title}</span>
+                  <span class="font-mono text-xs text-accent">{host(p.data.url)}</span>
+                </span>
+              )}
+              <span class="flex flex-col gap-2 px-2 pb-2">
+                <span class="font-display text-[26px] font-bold leading-[1.1] group-hover:text-accent transition-colors">
+                  {p.data.title.toLowerCase()} {p.data.url ? "↗" : "→"}
+                </span>
+                <span class="text-soft">{p.data.summary ?? p.data.description}</span>
+                <span class="font-mono text-xs text-muted">{[host(p.data.url), stack(p)].filter(Boolean).join(" · ")}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  <div class="flex flex-wrap items-center gap-3">
+    <span class="px-3 py-[5px] rounded-full border border-line font-mono text-xs font-bold">{t("work.preAi")}</span>
+    <span class="text-muted text-[15px]">{t("work.preAiText")}</span>
+  </div>
+
+  {
+    featured && (
+      <a
+        href={`/${lang}/projects/${featured.id}`}
+        class="group flex flex-wrap items-center gap-7 p-5 rounded-[20px] bg-surface border border-surface-light hover:border-line transition-colors"
+      >
+        {featured.data.image && (
+          <img
+            src={featured.data.image}
+            alt=""
+            class="flex-[1_1_360px] min-w-0 w-full max-w-[540px] aspect-[16/10] object-cover object-top rounded-xl"
+          />
+        )}
+        <span class="flex-[1_1_240px] min-w-0 flex flex-col gap-3">
+          <span class="font-mono text-xs text-accent">
+            {t("work.featured")}
+            {featured.data.date && ` · ${featured.data.date.toISOString().slice(0, 7)}`}
+          </span>
+          <span class="font-display text-[30px] font-bold leading-[1.1] group-hover:text-accent transition-colors">
+            {featured.data.title.toLowerCase()} →
+          </span>
+          <span class="text-soft">{featured.data.summary ?? featured.data.description}</span>
+          <span class="font-mono text-xs text-muted">{stack(featured)}</span>
+        </span>
+      </a>
+    )
+  }
+
+  <div class="grid gap-x-5 gap-y-8 grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))]">
+    {
+      grid.map((p) => (
+        <ProjectCard
+          title={p.data.title}
+          summary={p.data.summary ?? p.data.description}
+          tags={p.data.tags}
+          image={p.data.image}
+          slug={p.id}
+          date={p.data.date}
+          lang={lang}
+        />
+      ))
+    }
+  </div>
+</section>

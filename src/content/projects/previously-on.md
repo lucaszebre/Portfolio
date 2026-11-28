@@ -1,6 +1,7 @@
 ---
 title: "Previously On"
 description: "A TV series and movie tracker built with React.js and the BetaSeries API."
+summary: "a tracker for the shows i watch."
 tags: ["React.js", "React Query", "BetaSeries API"]
 image: "/assets/previously_on.png"
 demoUrl: "https://previously-on-eight.vercel.app/"

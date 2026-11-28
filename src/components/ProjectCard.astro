@@ -3,41 +3,33 @@ import type { Lang } from "@/i18n/utils";
 
 interface Props {
   title: string;
-  description: string;
+  summary: string;
   tags: string[];
-  image: string;
+  image?: string;
   slug: string;
+  date?: Date;
   lang?: Lang;
 }
 
-const { title, description, tags, image, slug, lang = "en" } = Astro.props;
+const { title, summary, tags, image, slug, date, lang = "en" } = Astro.props;
+const meta = [date ? String(date.getFullYear()) : null, ...tags.slice(0, 3)]
+  .filter(Boolean)
+  .join(" · ")
+  .toLowerCase();
 ---
 
-<a
-  href={`/${lang}/projects/${slug}`}
-  class="group block bg-surface rounded-xl overflow-hidden border border-surface-light hover:border-accent/30 transition-colors"
->
-  <div class="aspect-video overflow-hidden bg-surface-light">
-    <img
-      src={image}
-      alt={title}
-      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-      loading="lazy"
-    />
-  </div>
-  <div class="p-5">
-    <h3 class="text-lg font-semibold text-white mb-2 group-hover:text-accent transition-colors">
-      {title}
-    </h3>
-    <p class="text-sm text-muted mb-3 line-clamp-2">{description}</p>
-    <div class="flex flex-wrap gap-1.5">
-      {
-        tags.slice(0, 4).map((tag) => (
-          <span class="text-xs px-2 py-0.5 bg-surface-light text-muted rounded">
-            {tag}
-          </span>
-        ))
-      }
-    </div>
-  </div>
+<a href={`/${lang}/projects/${slug}`} class="group flex flex-col gap-2.5">
+  {
+    image && (
+      <img
+        src={image}
+        alt=""
+        loading="lazy"
+        class="w-full aspect-[4/3] object-cover object-top rounded-xl border border-surface-light bg-surface"
+      />
+    )
+  }
+  <span class="font-semibold text-[17px] group-hover:text-accent transition-colors">{title.toLowerCase()} →</span>
+  <span class="text-sm text-soft">{summary}</span>
+  {meta && <span class="font-mono text-xs text-muted">{meta}</span>}
 </a>

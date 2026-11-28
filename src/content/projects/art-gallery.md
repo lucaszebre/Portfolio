@@ -1,6 +1,7 @@
 ---
 title: "Art Gallery Showcase"
 description: "An art gallery slideshow site built with React.js featuring lightbox and responsive design."
+summary: "an art gallery slideshow."
 tags: ["React.js"]
 image: "/assets/images/thumbnail-project-6-large.webp"
 demoUrl: "https://lucaszebre.github.io/Galleria-App/"

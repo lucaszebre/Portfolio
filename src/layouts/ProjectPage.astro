@@ -7,6 +7,7 @@ interface Props {
   title: string;
   description: string;
   tags: string[];
+  url?: string;
   demoUrl?: string;
   codeUrl?: string;
   frontendCodeUrl?: string;
@@ -18,6 +19,7 @@ const {
   title,
   description,
   tags,
+  url,
   demoUrl,
   codeUrl,
   frontendCodeUrl,
@@ -28,80 +30,47 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout title={`${title} — Lucas Zebre`} description={description} lang={lang}>
-  <article class="py-16 md:py-24">
-    <header class="mb-12">
-      <a
-        href={`/${lang}/projects`}
-        class="inline-flex items-center gap-2 text-muted hover:text-accent transition-colors mb-6 text-sm"
-      >
-        &larr; {t("projectPage.back")}
+  <article class="flex flex-col gap-12">
+    <header class="flex flex-col gap-5">
+      <a href={`/${lang}/projects`} class="font-mono text-[13px] text-muted hover:text-accent transition-colors self-start">
+        {t("projectPage.back")}
       </a>
-      <h1 class="text-3xl md:text-5xl font-bold text-white mb-4">{title}</h1>
-      <p class="text-lg text-muted mb-6">{description}</p>
-      <div class="flex flex-wrap gap-2 mb-6">
+      <h1 class="font-display text-[40px] sm:text-[56px] font-bold leading-[1.05] tracking-[-0.03em]">{title}</h1>
+      <p class="max-w-[640px] text-lg text-soft">{description}</p>
+      {
+        tags.length > 0 && (
+          <ul class="flex flex-wrap gap-2 font-mono text-xs">
+            {tags.map((tag) => (
+              <li class="px-3 py-1.5 rounded-full border border-line">{tag.toLowerCase()}</li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="flex flex-wrap gap-3 font-mono text-[13px]">
         {
-          tags.map((tag) => (
-            <span class="px-3 py-1 text-xs font-medium bg-surface-light text-accent rounded-full border border-surface-light">
-              {tag}
-            </span>
-          ))
-        }
-      </div>
-      <div class="flex flex-wrap gap-3">
-        {
-          demoUrl && (
-            <a
-              href={demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-dark font-semibold rounded-lg hover:bg-accent-hover transition-colors"
-            >
-              {t("projectPage.liveDemo")}
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
-                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
-              </svg>
-            </a>
-          )
-        }
-        {
-          codeUrl && (
-            <a
-              href={codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 border border-accent text-accent rounded-lg hover:bg-accent hover:text-dark transition-colors"
-            >
-              {t("projectPage.sourceCode")}
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-              </svg>
-            </a>
-          )
-        }
-        {
-          frontendCodeUrl && (
-            <a
-              href={frontendCodeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 border border-accent text-accent rounded-lg hover:bg-accent hover:text-dark transition-colors"
-            >
-              {t("projectPage.frontend")}
-            </a>
-          )
-        }
-        {
-          backendCodeUrl && (
-            <a
-              href={backendCodeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 border border-accent text-accent rounded-lg hover:bg-accent hover:text-dark transition-colors"
-            >
-              {t("projectPage.backend")}
-            </a>
-          )
+          [
+            { href: url, label: t("projectPage.visit"), primary: true },
+            { href: demoUrl, label: t("projectPage.liveDemo"), primary: true },
+            { href: codeUrl, label: t("projectPage.sourceCode") },
+            { href: frontendCodeUrl, label: t("projectPage.frontend") },
+            { href: backendCodeUrl, label: t("projectPage.backend") },
+          ]
+            .filter((l) => l.href)
+            .map((l) => (
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  "inline-flex items-center h-11 px-5 rounded-full font-bold transition-colors",
+                  l.primary
+                    ? "bg-accent text-dark hover:bg-accent-hover"
+                    : "border border-line hover:border-accent hover:text-accent",
+                ]}
+              >
+                {l.label}
+              </a>
+            ))
         }
       </div>
     </header>

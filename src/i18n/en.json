@@ -1,79 +1,105 @@
 {
   "site": {
     "title": "Lucas Zebre — Full-Stack Developer",
-    "description": "Lucas Zebre — Full-stack developer portfolio"
+    "description": "Lucas Zebre, full-stack developer. Typescript, Hono, Postgres and Cloudflare. Projects, writing and a way to get in touch."
   },
   "nav": {
-    "home": "Home",
-    "projects": "Projects",
-    "blog": "Blog"
+    "work": "work",
+    "blog": "blog",
+    "about": "about",
+    "cv": "cv.pdf ↓",
+    "sayHi": "say hi →",
+    "home": "Lucas Zebre, home"
   },
   "hero": {
-    "greeting": "Hello, I'm",
-    "description": "Full-stack developer crafting web experiences with modern technologies.\nI build things that live on the internet.",
-    "viewWork": "View my work",
-    "readBlog": "Read my blog",
-    "downloadCv": "Download CV",
-    "videoAlt": "Skateboarding clip"
+    "hello": "hey, i'm lucas zebre —",
+    "headline": "a full-stack dev who builds things, ships them, and",
+    "headlineAccent": "keeps going.",
+    "intro": "typescript on the front, hono and postgres on the back, cloudflare at the edge. when i'm not coding i'm skating."
   },
-  "featured": {
-    "title": "Featured Project",
-    "viewAll": "View all"
+  "stack": {
+    "title": "what i work with"
   },
-  "latestPosts": {
-    "title": "Latest Posts",
-    "viewAll": "View all"
+  "videoCv": {
+    "title": "video cv",
+    "read": "prefer reading? cv.pdf ↓",
+    "soon": "coming in 2027",
+    "caption": "who i am · what i build · what i'm looking for"
   },
-  "skills": {
-    "title": "Tech Stack"
+  "work": {
+    "title": "things i've built",
+    "archiveLink": "pre-ai archive →",
+    "afterAi": "after ai",
+    "afterAiText": "products i'm building now, with ai in my workflow.",
+    "preAi": "pre-ai",
+    "preAiText": "2024 → 2026 · projects from before i built with ai.",
+    "featured": "★ featured",
+    "visit": "visit"
   },
-  "passions": {
-    "title": "Passions",
-    "intro": "There's more to me than just code. Here are some of the things that drive me outside of work.",
-    "skating": {
-      "title": "Skateboarding",
-      "text": "Skating has been a part of my life for years. It taught me persistence, creativity, and how to get back up after a fall — lessons that carry straight into writing code."
-    },
-    "learning": {
-      "title": "Always Exploring",
-      "text": "Whether it's diving into a new framework, exploring a new city, or picking up a random skill — I'm always curious. I believe the best developers are the ones who never stop learning."
-    }
+  "archive": {
+    "title": "pre-ai archive",
+    "date": "date",
+    "name": "name",
+    "stack": "stack",
+    "links": "links",
+    "demo": "demo",
+    "src": "src",
+    "read": "read"
+  },
+  "about": {
+    "title": "off the keyboard",
+    "exploringTitle": "always exploring.",
+    "exploringText": "a new framework, a new city, a random skill. curious by default.",
+    "exploringAlt": "Lucas outside in a park, smiling",
+    "skatingTitle": "skateboarding.",
+    "skatingText": "it taught me to fall, get up and try the trick again. same as debugging.",
+    "skatingAlt": "Skateboarding clip"
+  },
+  "blog": {
+    "title": "writing",
+    "intro": "project write-ups, tutorials and things i learn along the way.",
+    "all": "all posts →",
+    "latest": "latest",
+    "read": "read the post →",
+    "more": "more soon: project write-ups and tutorials."
   },
   "contact": {
-    "title": "Get in Touch",
-    "subtitle": "Have a project in mind or just want to say hello? Drop me a message.",
-    "name": "Name",
-    "email": "Email",
-    "message": "Message",
-    "namePlaceholder": "Your name",
-    "emailPlaceholder": "your@email.com",
-    "messagePlaceholder": "Your message...",
-    "send": "Send Message",
-    "sending": "Sending...",
-    "success": "Message sent! I'll get back to you soon.",
-    "error": "Something went wrong. Please try again."
+    "title": "got a project?",
+    "titleAccent": "let's talk.",
+    "subtitle": "a job, a freelance gig or just a question. i answer everything.",
+    "name": "name",
+    "email": "email",
+    "message": "message",
+    "namePlaceholder": "your name",
+    "emailPlaceholder": "you@email.com",
+    "messagePlaceholder": "tell me about it",
+    "send": "send message →",
+    "sending": "sending...",
+    "success": "message sent! i'll get back to you soon.",
+    "error": "something went wrong. please try again."
   },
   "footer": {
-    "rights": "All rights reserved."
+    "made": "made with astro · hosted on cloudflare"
   },
   "projectsPage": {
-    "title": "Projects",
-    "description": "A collection of things I've built, from full-stack apps to frontend challenges."
+    "title": "things i've built",
+    "description": "products i'm building now, and the projects that got me here."
   },
   "blogPage": {
-    "title": "Blog",
-    "description": "Thoughts on web development, projects, and things I learn along the way.",
-    "noPosts": "No posts yet. Check back soon!"
+    "title": "writing",
+    "description": "project write-ups, tutorials and things i learn along the way.",
+    "noPosts": "no posts yet. check back soon!"
   },
   "blogPost": {
-    "back": "Back to blog",
-    "updated": "Updated:"
+    "back": "← all posts",
+    "updated": "updated:"
   },
   "projectPage": {
-    "back": "Back to projects",
-    "liveDemo": "Live Demo",
-    "sourceCode": "Source Code",
-    "frontend": "Frontend",
-    "backend": "Backend"
+    "back": "← all projects",
+    "visit": "visit site ↗",
+    "liveDemo": "live demo ↗",
+    "sourceCode": "source code ↗",
+    "frontend": "frontend code ↗",
+    "backend": "backend code ↗"
   }
 }
