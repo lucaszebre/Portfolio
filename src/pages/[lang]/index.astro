@@ -10,6 +10,7 @@ import BlogSection from "@/components/BlogSection.astro";
 import ContactForm from "@/components/ContactForm.astro";
 import { getCollection } from "astro:content";
 import { showBlog } from "@/data/site";
+import { personLd, websiteLd } from "@/data/seo";
 import { useTranslations, getCollectionName } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
 
@@ -24,7 +25,7 @@ const projects = await getCollection(getCollectionName("projects", lang) as "pro
 const posts = await getCollection(getCollectionName("blog", lang) as "blog" | "blog-fr");
 ---
 
-<BaseLayout title={t("site.title")} description={t("site.description")} lang={lang}>
+<BaseLayout title={t("site.title")} description={t("site.description")} lang={lang} jsonLd={[personLd(lang), websiteLd(lang)]}>
   <Hero lang={lang} />
   <Skills lang={lang} />
   <VideoCv lang={lang} />

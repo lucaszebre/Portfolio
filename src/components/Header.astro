@@ -25,14 +25,14 @@ const otherLangPath = switchLangPath(Astro.url.pathname, otherLang);
     >
       <Zebra id="zebra-logo" class="logo-mark w-[52px] h-[38px]" />
     </button>
-    <a href={`/${lang}`} aria-label={t("nav.home")} class="font-display font-bold text-[17px] hover:text-accent transition-colors">
+    <a href={`/${lang}/`} aria-label={t("nav.home")} class="font-display font-bold text-[17px] hover:text-accent transition-colors">
       lucas zebre
     </a>
   </div>
 
   <nav aria-label="Main" class="flex flex-wrap items-center gap-x-[22px] gap-y-2">
     <a href={`/${lang}/#work`} class="hover:text-accent transition-colors">{t("nav.work")}</a>
-    {showBlog && <a href={`/${lang}/blog`} class="hover:text-accent transition-colors">{t("nav.blog")}</a>}
+    {showBlog && <a href={`/${lang}/blog/`} class="hover:text-accent transition-colors">{t("nav.blog")}</a>}
     <a href={`/${lang}/#about`} class="hover:text-accent transition-colors">{t("nav.about")}</a>
     <a href={getCvLink(lang)} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">{t("nav.cv")}</a>
     <span class="flex gap-2">

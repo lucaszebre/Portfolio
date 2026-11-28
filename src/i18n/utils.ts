@@ -64,5 +64,6 @@ export function switchLangPath(currentPath: string, targetLang: Lang): string {
   } else {
     segments.unshift(targetLang);
   }
-  return "/" + segments.join("/");
+  // Pages are served with a trailing slash; linking without it costs a redirect.
+  return "/" + segments.join("/") + "/";
 }
