@@ -16,8 +16,7 @@
     "hello": "salut, moi c'est lucas zebre —",
     "headline": "un dev full-stack qui construit des choses, les met en ligne, et",
     "headlineAccent": "continue.",
-    "intro": "deux ans comme développeur full-stack chez holis, plus de 1 000 pull requests mergées. typescript et react côté front, nestjs, hono et postgres côté back. j'adore apprendre : un nouveau framework, un nouvel outil, une nouvelle idée. quand je ne code pas, je fais du skate.",
-    "available": "disponible dès février 2027 pour un nouveau défi"
+    "intro": "deux ans comme développeur full-stack chez holis, plus de 1 000 pull requests mergées. typescript et react côté front, nestjs, hono et postgres côté back. j'adore apprendre : un nouveau framework, un nouvel outil, une nouvelle idée. quand je ne code pas, je fais du skate. disponible dès février 2027."
   },
   "stack": {
     "title": "avec quoi je travaille",
