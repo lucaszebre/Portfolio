@@ -4,7 +4,7 @@ description: "A job tracker that tailors your resume: save jobs in one click, tr
 summary: "a job tracker that tailors your resume to every posting and tracks each application on a kanban board."
 era: "after-ai"
 url: "https://hiredfolio.com"
-tags: []
+tags: ["React", "Hono", "Prisma", "PostgreSQL", "BullMQ", "Claude API"]
 image: "/assets/hiredfolio.webp"
 order: 1
 ---

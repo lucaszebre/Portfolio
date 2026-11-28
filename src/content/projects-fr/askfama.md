@@ -5,7 +5,7 @@ summary: "écris un post une fois, il part sur tiktok, instagram et youtube à l
 era: "after-ai"
 url: "https://askfama.com"
 image: "/assets/askfama.webp"
-tags: []
+tags: ["React", "Hono", "Bun", "Prisma", "PostgreSQL", "BullMQ"]
 order: 2
 ---
 
