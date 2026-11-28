@@ -22,6 +22,18 @@ export const stack = [
   { key: "services", items: ["Stripe", "Resend", "PostHog", "Sentry", "Sanity", "Prismic"] },
 ] as const;
 
+// Highlighted in "what i work with": the tools found in the most repos on
+// github.com/lucaszebre (or the core of the current products), one to four per row.
+export const mostUsed = new Set([
+  "TypeScript", "React", "Tailwind CSS", "Next.js",
+  "Node.js", "Hono",
+  "PostgreSQL", "Prisma",
+  "Vercel", "Docker",
+  "Jest",
+  "Resend",
+  "Claude Code",
+]);
+
 export const aiTools = ["Claude Code", "Claude", "Claude Design", "ElevenLabs", "Claude API", "Vercel AI SDK"];
 
 // Flip to true to bring the writing section and the blog link back.

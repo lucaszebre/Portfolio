@@ -1,5 +1,5 @@
 ---
-import { stack, aiTools } from "@/data/site";
+import { stack, aiTools, mostUsed } from "@/data/site";
 import { useTranslations } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
 
@@ -12,10 +12,17 @@ const t = useTranslations(lang);
 
 const row = "grid gap-x-6 gap-y-2.5 sm:grid-cols-[72px_minmax(0,1fr)] sm:items-start";
 const label = "font-mono text-xs sm:pt-2.5";
+const chip = "px-3.5 py-2 rounded-full border";
 ---
 
 <section aria-labelledby="stack-title" class="flex flex-col gap-5">
-  <h2 id="stack-title" class="text-sm font-medium text-muted">{t("stack.title")}</h2>
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 id="stack-title" class="text-sm font-medium text-muted">{t("stack.title")}</h2>
+    <span class="inline-flex items-center gap-2 font-mono text-xs text-muted">
+      <span class="w-2.5 h-2.5 rounded-full bg-ink" aria-hidden="true"></span>
+      {t("stack.mostUsed")}
+    </span>
+  </div>
   <dl class="flex flex-col gap-4">
     {
       stack.map((group) => (
@@ -23,9 +30,16 @@ const label = "font-mono text-xs sm:pt-2.5";
           <dt class:list={[label, "text-muted"]}>{t(`stack.${group.key}`)}</dt>
           <dd>
             <ul class="flex flex-wrap gap-2.5 font-mono text-[13px]">
-              {group.items.map((item) => (
-                <li class="px-3.5 py-2 border border-line rounded-full">{item.toLowerCase()}</li>
-              ))}
+              {group.items.map((item) =>
+                mostUsed.has(item) ? (
+                  <li class:list={[chip, "bg-ink text-dark border-ink font-bold"]}>
+                    {item.toLowerCase()}
+                    <span class="sr-only"> ({t("stack.mostUsed")})</span>
+                  </li>
+                ) : (
+                  <li class:list={[chip, "border-line"]}>{item.toLowerCase()}</li>
+                )
+              )}
             </ul>
           </dd>
         </div>
@@ -36,9 +50,16 @@ const label = "font-mono text-xs sm:pt-2.5";
       <dd>
         <ul class="flex flex-wrap gap-2.5 font-mono text-[13px]">
           {
-            aiTools.map((tool) => (
-              <li class="px-3.5 py-2 border border-accent/60 text-accent rounded-full">{tool.toLowerCase()}</li>
-            ))
+            aiTools.map((tool) =>
+              mostUsed.has(tool) ? (
+                <li class:list={[chip, "bg-accent text-dark border-accent font-bold"]}>
+                  {tool.toLowerCase()}
+                  <span class="sr-only"> ({t("stack.mostUsed")})</span>
+                </li>
+              ) : (
+                <li class:list={[chip, "border-accent/60 text-accent"]}>{tool.toLowerCase()}</li>
+              )
+            )
           }
         </ul>
       </dd>

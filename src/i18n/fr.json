@@ -25,7 +25,8 @@
     "infra": "infra",
     "testing": "tests",
     "services": "services",
-    "ai": "ia"
+    "ai": "ia",
+    "mostUsed": "les plus utilisés"
   },
   "videoCv": {
     "title": "cv vidéo",
