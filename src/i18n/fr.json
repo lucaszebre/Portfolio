@@ -18,7 +18,12 @@
     "intro": "typescript côté front, hono et postgres côté back, cloudflare en bordure. quand je ne code pas, je fais du skate."
   },
   "stack": {
-    "title": "avec quoi je travaille"
+    "title": "avec quoi je travaille",
+    "front": "front",
+    "back": "back",
+    "data": "données",
+    "infra": "infra",
+    "ai": "ia"
   },
   "videoCv": {
     "title": "cv vidéo",
