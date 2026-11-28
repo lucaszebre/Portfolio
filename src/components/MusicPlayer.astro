@@ -1,0 +1,85 @@
+---
+import { music } from "@/data/site";
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/utils";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+const src = `https://open.spotify.com/embed/track/${music.spotifyTrackId}?utm_source=generator&theme=0`;
+---
+
+<div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 flex flex-col items-end gap-3">
+  <div
+    id="music-panel"
+    hidden
+    class="w-[min(352px,calc(100vw-32px))] p-3 rounded-2xl bg-surface border border-surface-light shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+  >
+    <div class="flex items-center justify-between gap-3 px-1 pb-2.5">
+      <span class="font-mono text-xs text-muted">
+        {t("music.title")} · <span class="text-ink">{music.title.toLowerCase()}</span> — {music.artist.toLowerCase()}
+      </span>
+      <button
+        id="music-close"
+        type="button"
+        aria-label={t("music.close")}
+        class="w-8 h-8 -m-1 flex items-center justify-center rounded-full text-muted hover:text-accent transition-colors"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <iframe
+      id="music-frame"
+      data-src={src}
+      title={t("music.frame")}
+      width="100%"
+      height="152"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+      class="block w-full rounded-xl border-0 bg-dark"></iframe>
+  </div>
+
+  <button
+    id="music-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="music-panel"
+    class="group inline-flex items-center gap-2.5 h-11 pl-3.5 pr-4 rounded-full bg-dark border border-line font-mono text-[13px] hover:border-accent transition-colors shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+  >
+    <span class="music-bars flex items-end gap-[3px] h-3.5" aria-hidden="true">
+      <span class="w-[3px] h-[40%] rounded-sm bg-accent"></span>
+      <span class="w-[3px] h-full rounded-sm bg-accent"></span>
+      <span class="w-[3px] h-[65%] rounded-sm bg-accent"></span>
+    </span>
+    <span class="group-hover:text-accent transition-colors">♪ {t("music.open")}</span>
+  </button>
+</div>
+
+<script>
+  const toggle = document.getElementById("music-toggle");
+  const panel = document.getElementById("music-panel");
+  const close = document.getElementById("music-close");
+  const frame = document.getElementById("music-frame") as HTMLIFrameElement | null;
+
+  function setOpen(open: boolean) {
+    if (!panel || !toggle) return;
+    // Spotify only loads once the visitor asks for it.
+    if (open && frame && !frame.src) frame.src = frame.dataset.src ?? "";
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.classList.toggle("music-open", open);
+    if (open) close?.focus();
+    else toggle.focus();
+  }
+
+  toggle?.addEventListener("click", () => setOpen(panel?.hidden ?? true));
+  close?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && panel && !panel.hidden) setOpen(false);
+  });
+</script>

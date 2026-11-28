@@ -26,3 +26,11 @@ export const aiTools = ["Claude Code", "Claude", "Claude Design", "ElevenLabs", 
 
 // Flip to true to bring the writing section and the blog link back.
 export const showBlog = false;
+
+// Song in the floating music player. Spotify plays a 30-second preview to
+// visitors who aren't logged in to Spotify; logged-in visitors get the full track.
+export const music = {
+  title: "My Love Mine All Mine",
+  artist: "Mitski",
+  spotifyTrackId: "3vkCueOmm7xQDoJ17W1Pm3",
+};
