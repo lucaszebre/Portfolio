@@ -4,7 +4,7 @@ description: "Un suivi de candidatures qui adapte votre CV : enregistrez une off
 summary: "un suivi de candidatures qui adapte ton cv à chaque offre et suit chaque candidature sur un kanban."
 era: "after-ai"
 url: "https://hiredfolio.com"
-tags: []
+tags: ["React", "Hono", "Prisma", "PostgreSQL", "BullMQ", "Claude API"]
 image: "/assets/hiredfolio.webp"
 order: 1
 ---

@@ -12,14 +12,31 @@ export function getCvLink(lang: Lang): string {
   return lang === "fr" ? "/assets/cv_french.pdf" : "/assets/CV_ENGLISH.pdf";
 }
 
+// Built from a scan of the dependencies in every non-fork repo on github.com/lucaszebre.
 export const stack = [
   {
     key: "front",
-    items: ["TypeScript", "React", "Next.js", "Astro", "Vite", "Tailwind CSS", "React Query", "Material UI", "jQuery"],
+    items: [
+      "TypeScript", "JavaScript", "React", "Next.js", "Astro", "Vite", "Tailwind CSS", "shadcn/ui",
+      "TanStack Query", "Redux Toolkit", "Zustand", "React Hook Form", "Zod", "Material UI",
+      "Framer Motion", "Tiptap", "i18next", "jQuery",
+    ],
   },
-  { key: "back", items: ["Node.js", "Hono", "PHP", "Laravel", "Better Auth"] },
-  { key: "data", items: ["PostgreSQL", "MySQL", "Prisma", "Supabase", "Firebase"] },
-  { key: "infra", items: ["Cloudflare Workers", "Git"] },
+  { key: "mobile", items: ["React Native", "Expo"] },
+  {
+    key: "back",
+    items: ["Node.js", "Bun", "Hono", "Express", "NestJS", "PHP", "Laravel", "Symfony", "Better Auth", "NextAuth"],
+  },
+  {
+    key: "data",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma", "Drizzle", "Supabase", "Firebase", "BullMQ"],
+  },
+  { key: "infra", items: ["Cloudflare Workers", "Vercel", "Docker", "Git"] },
+  { key: "testing", items: ["Jest", "Vitest", "Playwright", "Storybook"] },
+  { key: "services", items: ["Stripe", "Resend", "PostHog", "Sentry", "Sanity", "Prismic"] },
 ] as const;
 
-export const aiTools = ["Claude Code", "Claude", "Claude Design", "ElevenLabs", "Gemini API"];
+export const aiTools = [
+  "Claude Code", "Claude", "Claude Design", "ElevenLabs",
+  "Claude API", "OpenAI API", "Gemini API", "Vercel AI SDK", "MCP",
+];

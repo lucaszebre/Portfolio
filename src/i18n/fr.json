@@ -20,9 +20,12 @@
   "stack": {
     "title": "avec quoi je travaille",
     "front": "front",
+    "mobile": "mobile",
     "back": "back",
     "data": "données",
     "infra": "infra",
+    "testing": "tests",
+    "services": "services",
     "ai": "ia"
   },
   "videoCv": {
