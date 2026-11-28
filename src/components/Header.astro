@@ -1,6 +1,6 @@
 ---
 import Zebra from "@/components/Zebra.astro";
-import { getCvLink } from "@/data/site";
+import { getCvLink, showBlog } from "@/data/site";
 import { getLangFromUrl, useTranslations, switchLangPath } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
 
@@ -32,7 +32,7 @@ const otherLangPath = switchLangPath(Astro.url.pathname, otherLang);
 
   <nav aria-label="Main" class="flex flex-wrap items-center gap-x-[22px] gap-y-2">
     <a href={`/${lang}/#work`} class="hover:text-accent transition-colors">{t("nav.work")}</a>
-    <a href={`/${lang}/blog`} class="hover:text-accent transition-colors">{t("nav.blog")}</a>
+    {showBlog && <a href={`/${lang}/blog`} class="hover:text-accent transition-colors">{t("nav.blog")}</a>}
     <a href={`/${lang}/#about`} class="hover:text-accent transition-colors">{t("nav.about")}</a>
     <a href={getCvLink(lang)} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">{t("nav.cv")}</a>
     <span class="flex gap-2">
