@@ -29,6 +29,10 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, "");
             {job.image && (
               <img
                 src={job.image}
+                srcset={`${job.image.replace(".webp", "-640.webp")} 640w, ${job.image} 1200w`}
+                sizes="(min-width: 640px) 420px, 100vw"
+                width="1200"
+                height="800"
                 alt={t(`experience.${job.key}.photoAlt`)}
                 loading="lazy"
                 class="flex-[1_1_320px] min-w-0 w-full max-w-[420px] self-center aspect-[3/2] object-cover rounded-xl"

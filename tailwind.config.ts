@@ -17,9 +17,9 @@ export default {
         "accent-hover": "#D6F032",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        sans: ["Inter Variable", "Inter", "system-ui", "sans-serif"],
+        display: ["Space Grotesk Variable", "Space Grotesk", "sans-serif"],
+        mono: ["JetBrains Mono Variable", "JetBrains Mono", "ui-monospace", "monospace"],
       },
     },
   },
