@@ -98,6 +98,13 @@ const stack = (p: Project) => p.data.tags.join(" · ").toLowerCase();
         {featured.data.image && (
           <img
             src={featured.data.image}
+            srcset={
+              featured.data.image.endsWith("Kanban.webp")
+                ? `${featured.data.image.replace(".webp", "-640.webp")} 640w, ${featured.data.image} 1200w`
+                : undefined
+            }
+            sizes="(min-width: 800px) 540px, 100vw"
+            loading="lazy"
             alt={`${featured.data.title} ${t("work.screenshot")}`}
             class="flex-[1_1_360px] min-w-0 w-full max-w-[540px] aspect-[16/10] object-cover object-top rounded-xl"
           />

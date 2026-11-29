@@ -14,7 +14,7 @@
   }
 
   body {
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Inter Variable", "Inter", system-ui, sans-serif;
     background-color: #0a0a0a;
     color: #fafafa;
     line-height: 1.6;
@@ -219,4 +219,11 @@
 .easter-toast.easter-toast-visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* Sections far below the fold skip layout and paint until they are near the
+   viewport, which shortens the first render on phones. */
+main > section:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
 }
