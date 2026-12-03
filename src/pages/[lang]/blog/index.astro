@@ -4,8 +4,10 @@ import BlogCard from "@/components/BlogCard.astro";
 import { getCollection } from "astro:content";
 import { useTranslations, getCollectionName } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
+import { showBlog } from "@/data/site";
 
 export async function getStaticPaths() {
+  if (!showBlog) return [];
   return [{ params: { lang: "en" } }, { params: { lang: "fr" } }];
 }
 

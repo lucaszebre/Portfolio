@@ -3,8 +3,13 @@ import BlogPost from "@/layouts/BlogPost.astro";
 import { getCollection, render } from "astro:content";
 import { getCollectionName } from "@/i18n/utils";
 import type { Lang } from "@/i18n/utils";
+import { showBlog } from "@/data/site";
 
 export async function getStaticPaths() {
+  // Hidden blog: no pages are built, so Google drops the old URLs.
+  if (!showBlog) return [];
+  // A post must have the same file name in blog/ and blog-fr/: the language
+  // switcher, hreflang and sitemap build the other version's URL from it.
   const paths = [];
   for (const lang of ["en", "fr"] as Lang[]) {
     const collectionName = getCollectionName("blog", lang) as "blog" | "blog-fr";
